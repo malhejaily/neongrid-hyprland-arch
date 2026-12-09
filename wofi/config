@@ -1,0 +1,12 @@
+show=drun
+width=640
+height=440
+location=center
+prompt=▶ LAUNCH
+allow_images=true
+image_size=28
+insensitive=true
+no_actions=true
+gtk_dark=true
+term=foot
+matching=fuzzy

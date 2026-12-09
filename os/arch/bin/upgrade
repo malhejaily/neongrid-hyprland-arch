@@ -1,0 +1,6 @@
+#!/bin/sh
+# Upgrade Arch repos + AUR (yay or paru if installed, else plain pacman)
+if   command -v yay  >/dev/null; then yay -Syu
+elif command -v paru >/dev/null; then paru -Syu
+else sudo pacman -Syu
+fi

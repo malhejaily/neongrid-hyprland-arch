@@ -1,0 +1,11 @@
+#!/bin/sh
+# Default-route interface, one value per line: IF, RX bytes, TX bytes, IPv4, Wi-Fi SSID
+IF=$(ip route 2>/dev/null | awk '/^default/{print $5; exit}')
+[ -n "$IF" ] || exit 1
+echo "$IF"
+cat "/sys/class/net/$IF/statistics/rx_bytes" "/sys/class/net/$IF/statistics/tx_bytes"
+ip -4 addr show "$IF" 2>/dev/null | awk '/inet /{sub("/.*","",$2); print $2; exit}'
+SSID=$(command -v iwgetid >/dev/null && iwgetid -r 2>/dev/null)
+[ -z "$SSID" ] && command -v nmcli >/dev/null &&
+  SSID=$(nmcli -t -f active,ssid dev wifi 2>/dev/null | awk -F: '$1=="yes"{print $2; exit}')
+echo "$SSID"

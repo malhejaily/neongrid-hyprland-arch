@@ -1,0 +1,21 @@
+/* NEON//GRID wlogout — text glyph buttons (no image assets needed) */
+* { font-family: "JetBrainsMono Nerd Font", "Orbitron", monospace; background-image: none; }
+window { background-color: rgba(2, 0, 16, 0.75); }
+button {
+  color: #00e5ff;
+  font-size: 22px;
+  font-weight: bold;
+  background-color: rgba(10, 16, 28, 0.85);
+  border: 2px solid rgba(0, 229, 255, 0.4);
+  border-radius: 18px;
+  margin: 18px;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.8);
+  transition: all 0.2s ease;
+}
+button:focus, button:hover {
+  color: #05080f;
+  background: linear-gradient(135deg, #00e5ff, #ff2bd6);
+  border-color: #ffffff;
+  text-shadow: none;
+}
+#shutdown { color: #ff3860; border-color: rgba(255, 56, 96, 0.5); text-shadow: 0 0 10px rgba(255, 56, 96, 0.9); }

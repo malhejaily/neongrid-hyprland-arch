@@ -1,0 +1,21 @@
+[mgr]
+show_hidden = false
+sort_by = "natural"
+sort_dir_first = true
+linemode = "size"
+
+[preview]
+max_width = 1200
+max_height = 1800
+
+[opener]
+vlc = [
+  { run = 'vlc %s', orphan = true, desc = "VLC", for = "unix" },
+]
+
+[open]
+# Videos open in VLC (Enter); mpv stays available under "Open with" (o)
+prepend_rules = [
+  { mime = "video/*", use = [ "vlc", "play" ] },
+  { url = "*.{mkv,mp4,avi,webm,mov,m4v,ts,wmv,flv}", use = [ "vlc", "play" ] },
+]

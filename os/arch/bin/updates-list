@@ -1,0 +1,9 @@
+#!/bin/sh
+# Pending updates, one per line as "SOURCE|package old -> new". Exit non-zero on error.
+# Needs pacman-contrib (checkupdates: syncs a private copy of the database, no root needed).
+REPO=$(timeout 90 checkupdates 2>/dev/null); RC=$?   # 0 = updates, 2 = none, other = error
+[ $RC = 0 ] || [ $RC = 2 ] || exit 1
+printf '%s\n' "$REPO" | grep . | sed 's/^/Arch repos|/'
+HELPER=$(command -v yay || command -v paru) &&
+  timeout 60 "$HELPER" -Qua 2>/dev/null | grep . | sed 's/^/AUR|/'
+exit 0

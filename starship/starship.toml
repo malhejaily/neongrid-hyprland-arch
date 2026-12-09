@@ -1,0 +1,49 @@
+# NEON//GRID prompt
+add_newline = true
+format = """
+[╭─](#00e5ff)$os$username[@](#5c7a8a)$hostname $directory$git_branch$git_status$cmd_duration
+[╰─](#00e5ff)$character"""
+
+[os]
+disabled = false
+style = "bold #ff2bd6"
+format = "[$symbol ]($style)"
+[os.symbols]
+FreeBSD = ""
+Arch = "󰣇"
+Linux = ""
+Macos = ""
+
+[username]
+show_always = true
+style_user = "bold #00e5ff"
+format = "[$user]($style)"
+
+[hostname]
+ssh_only = false
+style = "bold #8a5cff"
+format = "[$hostname]($style)"
+
+[directory]
+style = "bold #39ff88"
+format = "[ $path]($style)[$read_only]($read_only_style) "
+truncation_length = 4
+truncate_to_repo = true
+
+[git_branch]
+style = "bold #ff2bd6"
+format = "[ $branch]($style) "
+
+[git_status]
+style = "#ffb000"
+format = "[$all_status$ahead_behind]($style) "
+
+[cmd_duration]
+min_time = 2000
+style = "#ffb000"
+format = "[󱎫 $duration]($style)"
+
+[character]
+success_symbol = "[❯](bold #00e5ff)"
+error_symbol = "[❯](bold #ff3860)"
+vimcmd_symbol = "[❮](bold #39ff88)"

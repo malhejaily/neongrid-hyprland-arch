@@ -1,0 +1,4 @@
+hypr/session.env
+hypr/wallpapers/
+*.bak-*
+__pycache__/

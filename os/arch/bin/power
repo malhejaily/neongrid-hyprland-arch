@@ -1,0 +1,7 @@
+#!/bin/sh
+# power reboot|shutdown — Arch (systemd-logind, no password needed for the active session)
+case "$1" in
+  reboot)   exec systemctl reboot ;;
+  shutdown) exec systemctl poweroff ;;
+  *) echo "usage: power reboot|shutdown" >&2; exit 1 ;;
+esac

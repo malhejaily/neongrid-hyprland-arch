@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Hyprland (NEON//GRID)
+Comment=Hyprland with D-Bus session and host env
+Exec=/usr/local/bin/hyprland-session
+Type=Application
+DesktopNames=Hyprland

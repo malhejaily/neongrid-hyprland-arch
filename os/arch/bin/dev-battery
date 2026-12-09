@@ -1,0 +1,8 @@
+#!/bin/sh
+# Wireless-device batteries (mouse, keyboard, headset, controller): "capacity|name|status" per line
+for d in /sys/class/power_supply/*; do
+  [ "$(cat "$d/scope" 2>/dev/null)" = Device ] || continue
+  c=$(cat "$d/capacity" 2>/dev/null); [ -n "$c" ] || continue
+  name=$(cat "$d/model_name" 2>/dev/null); [ -n "$name" ] || name=${d##*/}
+  echo "$c|$name|$(cat "$d/status" 2>/dev/null)"
+done

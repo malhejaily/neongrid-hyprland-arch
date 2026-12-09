@@ -1,0 +1,4 @@
+{ "label": "lock",     "action": "~/.config/hypr/scripts/power.sh lock",     "text": "󰌾\nLOCK",     "keybind": "l" }
+{ "label": "logout",   "action": "~/.config/hypr/scripts/power.sh logout",   "text": "󰍃\nLOGOUT",   "keybind": "e" }
+{ "label": "reboot",   "action": "~/.config/hypr/scripts/power.sh reboot",   "text": "󰜉\nREBOOT",   "keybind": "r" }
+{ "label": "shutdown", "action": "~/.config/hypr/scripts/power.sh shutdown", "text": "⏻\nSHUTDOWN", "keybind": "s" }

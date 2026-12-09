@@ -1,0 +1,54 @@
+# NEON//GRID zsh — portable FreeBSD/Arch
+export EDITOR=nvim VISUAL=nvim PAGER=less
+export PATH="$HOME/.local/bin:$PATH"
+export BAT_THEME="TwoDark"
+
+HISTFILE=~/.zsh_history HISTSIZE=50000 SAVEHIST=50000
+setopt SHARE_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_SPACE AUTO_CD INTERACTIVE_COMMENTS
+bindkey -e
+
+autoload -Uz compinit && compinit -d ~/.cache/zcompdump
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
+
+# Plugins (path differs per OS)
+for f in /usr/local/share/zsh-autosuggestions/zsh-autosuggestions.zsh \
+         /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh; do
+  [ -r "$f" ] && source "$f" && break; done
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#5c7a8a'
+
+# Tools
+command -v starship >/dev/null && eval "$(starship init zsh)"
+command -v zoxide   >/dev/null && eval "$(zoxide init zsh --cmd cd)"
+command -v fzf      >/dev/null && source <(fzf --zsh) 2>/dev/null
+export FZF_DEFAULT_OPTS="--color=bg+:#0a101c,fg:#c8f7ff,fg+:#ffffff,hl:#ff2bd6,hl+:#ff2bd6,pointer:#00e5ff,prompt:#00e5ff,info:#8a5cff,border:#00e5ff --border=rounded --layout=reverse"
+export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
+
+# Aliases: modern CLI replacements
+alias ls='eza --icons --group-directories-first'
+alias ll='eza -l --icons --git --group-directories-first'
+alias la='eza -la --icons --git --group-directories-first'
+alias lt='eza --tree --level=2 --icons'
+alias cat='bat --paging=never --style=plain'
+alias grep='grep --color=auto'
+alias vim='nvim' vi='nvim'
+alias top='btop'
+alias du='dust'
+alias df='duf'
+alias ps='procs'
+alias lg='lazygit'
+alias weather='curl -s "wttr.in/$(cat ~/.config/waybar/weather.location 2>/dev/null)"'
+alias clock='tty-clock -c -C 6 -s'
+alias rain='cmatrix -C cyan -b'
+alias help='tldr'
+
+# yazi: cd into the directory you quit in
+y() { local t=$(mktemp); yazi "$@" --cwd-file="$t"; local d=$(cat "$t"); [ -n "$d" ] && [ "$d" != "$PWD" ] && cd "$d"; rm -f "$t"; }
+
+# Syntax highlighting must be sourced last
+for f in /usr/local/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \
+         /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh; do
+  [ -r "$f" ] && source "$f" && break; done
+
+# Greeting in new terminals on the desktop
+[ -n "$WAYLAND_DISPLAY" ] && [ -z "$NEON_GREETED" ] && export NEON_GREETED=1 && fastfetch

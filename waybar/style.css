@@ -1,0 +1,117 @@
+/* NEON//GRID waybar */
+* {
+  font-family: "JetBrainsMono Nerd Font", "Orbitron", monospace;
+  font-size: 13px;
+  font-weight: bold;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+}
+
+window#waybar {
+  background: rgba(5, 8, 15, 0.55);
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  border-radius: 14px;
+  color: #c8f7ff;
+}
+
+tooltip {
+  background: rgba(5, 8, 15, 0.92);
+  border: 1px solid #ff2bd6;
+  border-radius: 10px;
+}
+tooltip label { color: #c8f7ff; }
+
+/* Every module is a glowing "chip" */
+#custom-launcher, #workspaces, #window, #clock, #custom-weather, #cpu, #memory, #disk,
+#custom-reveal, #custom-cputemp, #custom-gputemp, #custom-net, #pulseaudio, #custom-devbattery, #custom-printq, #custom-updates, #idle_inhibitor, #tray, #custom-notifications, #custom-power {
+  background: rgba(10, 16, 28, 0.75);
+  border: 1px solid rgba(0, 229, 255, 0.25);
+  border-radius: 10px;
+  padding: 0 12px;
+  margin: 5px 0;
+  text-shadow: 0 0 6px rgba(0, 229, 255, 0.7);
+}
+
+#custom-launcher {
+  color: #00e5ff;
+  font-size: 17px;
+  margin-left: 6px;
+  padding: 0 14px 0 12px;
+}
+
+#workspaces { padding: 0 4px; }
+#workspaces button {
+  color: #5c7a8a;
+  padding: 0 8px;
+  background: transparent;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+}
+#workspaces button.active {
+  color: #05080f;
+  background: linear-gradient(90deg, #00e5ff, #ff2bd6);
+  text-shadow: none;
+  min-width: 34px;
+}
+#workspaces button.urgent { color: #ff3860; }
+#workspaces button:hover { background: rgba(0, 229, 255, 0.15); color: #00e5ff; }
+
+#window { color: #8a5cff; text-shadow: 0 0 6px rgba(138, 92, 255, 0.7); }
+window#waybar.empty #window { background: transparent; border-color: transparent; }
+
+#clock {
+  font-family: "Orbitron", "JetBrainsMono Nerd Font";
+  font-size: 14px;
+  color: #00e5ff;
+  border-color: rgba(0, 229, 255, 0.6);
+}
+#custom-weather { color: #ffb000; text-shadow: 0 0 6px rgba(255, 176, 0, 0.7); }
+
+#cpu    { color: #00e5ff; }
+#memory { color: #8a5cff; text-shadow: 0 0 6px rgba(138, 92, 255, 0.7); }
+#custom-cputemp { color: #39ff88; text-shadow: 0 0 6px rgba(57, 255, 136, 0.7); }
+#custom-gputemp { color: #4d7cff; text-shadow: 0 0 6px rgba(77, 124, 255, 0.7); }
+#custom-net     { color: #00e5ff; }
+#custom-net.connecting { color: #ffb000; text-shadow: 0 0 8px rgba(255, 176, 0, 0.8); }
+#custom-net.offline    { color: #5c7a8a; text-shadow: none; }
+#pulseaudio     { color: #ff2bd6; text-shadow: 0 0 6px rgba(255, 43, 214, 0.7); }
+#pulseaudio.muted { color: #5c7a8a; text-shadow: none; }
+#custom-notifications { color: #ffb000; }
+#custom-reveal   { color: #00e5ff; padding: 0 10px; }
+#custom-reveal:hover { color: #ffffff; border-color: rgba(0, 229, 255, 0.7); }
+.hidden-icon     { margin-right: 6px; }
+/* Media: prev / play-pause / next / title joined into one segmented chip */
+#custom-media-prev, #custom-media-toggle, #custom-media-next, #custom-media {
+  background: rgba(10, 16, 28, 0.75);
+  border: 1px solid rgba(138, 92, 255, 0.45);
+  margin: 5px 0;
+  color: #b98cff;
+  text-shadow: 0 0 6px rgba(138, 92, 255, 0.8);
+}
+#custom-media-prev   { border-radius: 10px 0 0 10px; border-right: none; padding: 0 6px 0 12px; }
+#custom-media-toggle { border-radius: 0; border-left: none; border-right: none; padding: 0 6px; color: #ff2bd6; text-shadow: 0 0 8px rgba(255, 43, 214, 0.9); }
+#custom-media-next   { border-radius: 0; border-left: none; border-right: none; padding: 0 10px 0 6px; }
+#custom-media        { border-radius: 0 10px 10px 0; border-left: 1px solid rgba(138, 92, 255, 0.25); padding: 0 12px; }
+#custom-media-prev:hover, #custom-media-toggle:hover, #custom-media-next:hover { color: #ffffff; }
+#custom-media.paused { color: #5c7a8a; text-shadow: none; font-style: italic; }
+#disk            { color: #c8f7ff; }
+#custom-devbattery { color: #39ff88; text-shadow: 0 0 6px rgba(57, 255, 136, 0.7); }
+#custom-printq   { color: #00e5ff; border-color: rgba(0, 229, 255, 0.7); }
+#idle_inhibitor  { color: #5c7a8a; text-shadow: none; }
+#idle_inhibitor.activated { color: #ffb000; text-shadow: 0 0 8px rgba(255, 176, 0, 0.9); border-color: rgba(255, 176, 0, 0.6); }
+#custom-updates.updated { color: #5c7a8a; text-shadow: none; }
+#custom-updates.pending { color: #ff2bd6; text-shadow: 0 0 8px rgba(255, 43, 214, 0.9); border-color: rgba(255, 43, 214, 0.6); }
+#custom-updates.error   { color: #5c7a8a; text-shadow: none; }
+#custom-power {
+  color: #ff3860;
+  margin-right: 6px;
+  text-shadow: 0 0 8px rgba(255, 56, 96, 0.9);
+}
+
+#cpu.warning, #memory.warning, #disk.warning, #custom-devbattery.warning, #custom-cputemp.warning, #custom-gputemp.warning { color: #ffb000; }
+#cpu.critical, #memory.critical, #disk.critical, #custom-devbattery.critical, #custom-cputemp.critical, #custom-gputemp.critical {
+  color: #ff3860;
+  animation: blink 0.8s steps(2) infinite;
+}
+@keyframes blink { to { color: #05080f; background: #ff3860; } }

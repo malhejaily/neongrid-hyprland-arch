@@ -1,0 +1,9 @@
+#!/bin/sh
+# Launch Hyprland from a display manager (ly) with a D-Bus session bus.
+# Host-specific env (e.g. which GPU to use) goes in ~/.config/hypr/session.env
+[ -f "$HOME/.config/hypr/session.env" ] && . "$HOME/.config/hypr/session.env"
+export XDG_CURRENT_DESKTOP=Hyprland XDG_SESSION_DESKTOP=Hyprland XDG_SESSION_TYPE=wayland
+if [ -z "$DBUS_SESSION_BUS_ADDRESS" ] && command -v dbus-run-session >/dev/null; then
+  exec dbus-run-session start-hyprland
+fi
+exec start-hyprland

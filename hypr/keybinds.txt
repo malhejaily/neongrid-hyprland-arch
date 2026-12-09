@@ -1,0 +1,38 @@
+━━━━━━━━━━━━━━━  APPS  ━━━━━━━━━━━━━━━
+SUPER + Return        terminal (foot)
+SUPER + Space         app launcher (wofi)
+SUPER + E             files (yazi)
+SUPER + B             system monitor (btop)
+SUPER + M             music (cmus)
+SUPER + A             audio mixer (ncpamixer / pulsemixer)
+SUPER + C             calendar (calcurse)
+SUPER + R             RSS reader (newsboat)
+SUPER + N             notification center
+SUPER + V             clipboard history
+SUPER + /             this cheat-sheet
+SUPER + W             wallpaper picker
+SUPER + SHIFT + W     random wallpaper
+━━━━━━━━━━━━━━━  WINDOWS  ━━━━━━━━━━━━
+SUPER + Q             close window
+SUPER + F             fullscreen
+SUPER + T             toggle floating
+SUPER + J             toggle split direction
+SUPER + P             pseudo-tile
+SUPER + arrows        move focus
+SUPER + SHIFT+arrows  swap window
+SUPER + drag L/R      move / resize window
+━━━━━━━━━━━━━━━  WORKSPACES  ━━━━━━━━━
+SUPER + 1..0          go to workspace
+SUPER + SHIFT + 1..0  send window to workspace
+SUPER + S             scratchpad (toggle)
+SUPER + SHIFT + S     send window to scratchpad
+SUPER + scroll        cycle workspaces
+SUPER + Tab           back to previous workspace
+ALT + Tab             cycle windows (leaves fullscreen)
+━━━━━━━━━━━━━━━  SYSTEM  ━━━━━━━━━━━━━
+SUPER + L             lock screen
+SUPER + Escape        power menu
+SUPER + SHIFT + R     reload config
+SUPER + SHIFT + E     exit Hyprland
+Print                 screenshot area (annotate)
+SHIFT + Print         screenshot full screen

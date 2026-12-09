@@ -1,0 +1,4 @@
+#!/bin/sh
+# Terminal audio mixer: ncpamixer (AUR), else pulsemixer / wiremix from the official repos
+for m in ncpamixer pulsemixer wiremix; do command -v $m >/dev/null && exec $m "$@"; done
+echo "No terminal mixer installed (try: sudo pacman -S pulsemixer)"; read -r _

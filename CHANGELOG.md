@@ -1,0 +1,113 @@
+# Changelog
+
+All notable changes to NEON//GRID for Arch Linux. Versions follow [Semantic Versioning](https://semver.org):
+
+- **MAJOR** (3.0.0) — something needs your action (renamed files, removed features, new requirements)
+- **MINOR** (2.4.0) — new features; `git pull` and log in again
+- **PATCH** (2.3.1) — fixes only
+
+Check your version with `./install.sh --version`. Each release is a git tag: `git checkout v2.3.0`
+gives you exactly that version, `git checkout main` returns to the latest.
+
+Versions before 2.3.0 were released in the combined Arch Linux + FreeBSD repository (now
+archived); the entries below list only what applies to Arch Linux.
+
+---
+
+## [2.3.0] — 2026-12-09
+### Changed
+- **Arch Linux now has its own repository** — this one. The combined Arch Linux +
+  FreeBSD repository is archived; see *Moving from the combined repo* in the README to switch.
+- The installer no longer asks which system you're on when only one is supported.
+- README rewritten for Arch Linux: requirements, install steps, status bar, troubleshooting.
+- Comments and docs no longer name specific hardware models.
+
+## [2.2.2] — 2026-12-08
+### Fixed
+- The network icon escapes quotes and backslashes in Wi‑Fi names.
+
+## [2.2.1] — 2026-12-08
+### Fixed
+- The network icon shows **connecting…** (amber) instead of *offline* while Wi‑Fi is joined but
+  has no address yet.
+
+## [2.2.0] — 2026-12-08
+### Fixed
+- Network speed no longer shows a negative number right after the interface restarts.
+
+## [2.0.1] — 2026-12-08
+### Fixed
+- Bar icon menus no longer open half off-screen on scaled monitors.
+- Right-clicking again closes an open menu instead of opening a second one.
+
+## [2.0.0] — 2026-12-08
+### Changed — action needed
+- **Everything OS-specific moved into `os/<system>/`**: package list, package installer, system
+  setup, `platform.env` and small `bin/` helpers (temperatures, network, power, updates, mixer).
+  The shared configs no longer check which OS they run on.
+  **After `git pull`, run `./install.sh --links-only` once** to create `~/.config/neongrid/os`.
+
+### Fixed
+- **Hiding / arranging bar icons now works reliably.** Changes restart the bar instead of reloading
+  it in place, which sometimes kept a hidden icon or dropped another. `SUPER + SHIFT + R` does the same.
+- `SUPER + A` falls back to `pulsemixer` / `wiremix` when ncpamixer (AUR) isn't installed.
+
+## [1.5.0] — 2026-12-07
+### Added
+- Screenshots in the README.
+- This changelog, a `VERSION` file, git tags for every release, and `./install.sh --version`.
+- README: a **Status bar** section explaining every icon, the hidden-icons drawer and the
+  drag & drop arrange window.
+
+### Changed
+- **License: GPL-3.0-or-later.**
+- Arrange window: unticked *Show* boxes are clearly visible.
+
+## [1.4.0] — 2026-12-07
+### Added
+- **Media controls** on the bar: ⏮ ⏯ ⏭ buttons + title, for any player (YouTube in a browser,
+  VLC, mpv, cmus, Spotify…).
+- Fixed-width title that **scrolls in its reading direction** (right-to-left scripts move left → right,
+  Latin right → left), pauses at the start and stops while paused. Width: `MEDIA_WIDTH`.
+- **Hidden icons**: right-click any icon → *Keep on the bar* / *Move to hidden icons*. Hover the
+  **◀ arrow** next to the tray to slide them out.
+- **Arrange icons** window: drag & drop to reorder the bar, tick which icons are shown.
+
+### Changed
+- Network speeds use a fixed width, so the bar no longer jumps around.
+- Network tooltip shows the Wi‑Fi name (via NetworkManager).
+- Icons that had their own right-click action (mixer, Do Not Disturb, check updates) keep it as a
+  second item in the new right-click menu.
+- New requirement: Python GTK 3 bindings.
+
+## [1.3.0] — 2026-12-07
+### Added
+- Status bar: **now playing**, **free disk space**, **print queue** (hidden when idle),
+  **keep-awake** toggle.
+- Status bar: **wireless device battery** (mouse, keyboard, headset, controller).
+
+## [1.2.0] — 2026-12-06
+### Added
+- **Update notifications** on the bar: pending Arch repo + AUR + Flatpak updates
+  with a package list in the tooltip, a desktop notification when new ones appear, and click to
+  update in a floating terminal.
+
+### Fixed
+- Missing CPU, RAM and CPU-temperature icons in the bar.
+
+## [1.1.0] — 2026-12-05
+### Added
+- `./install.sh --uninstall` — removes the config links and restores your previous configs.
+- README rewritten: requirements, step-by-step install, first login, keybinds, customising,
+  troubleshooting.
+
+## [1.0.0] — 2026-12-05
+### Added
+- First release: Hyprland (Lua config) with waybar, wofi, swaync, hyprlock / hypridle, hyprpaper,
+  wlogout, foot + zsh + starship and a set of terminal apps; five generated NEON//GRID wallpapers.
+- Interactive installer (5 confirmed steps, `--dry-run`, `--yes`, `--links-only`) and the ly login
+  screen with NumLock on.
+- Gaming: native-resolution XWayland games, VRR in fullscreen, no screen lock during fullscreen video.
+- `ALT + Tab` window cycling (also leaves fullscreen), `SUPER + Tab` previous workspace.
+- CPU temperature on the bar, yazi opens videos in VLC.
+- GPU temperature and Wi‑Fi / Bluetooth / USB tray applets.

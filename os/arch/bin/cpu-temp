@@ -1,0 +1,6 @@
+#!/bin/sh
+# CPU temperature in whole °C from hwmon (AMD k10temp/zenpower, Intel coretemp, ARM cpu_thermal)
+for h in /sys/class/hwmon/hwmon*; do
+  case "$(cat "$h/name" 2>/dev/null)" in k10temp|coretemp|zenpower|cpu_thermal)
+    echo $(( $(cat "$h/temp1_input") / 1000 )); exit 0 ;; esac
+done

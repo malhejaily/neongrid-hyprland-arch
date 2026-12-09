@@ -1,0 +1,12 @@
+#!/bin/sh
+# GPU temperatures in °C, one "label value" per line; the first line (edge) is shown on the bar.
+# Discrete AMD GPU (amdgpu hwmon with a "junction" sensor — skips iGPUs), else NVIDIA.
+for h in /sys/class/hwmon/hwmon*; do
+  [ "$(cat "$h/name" 2>/dev/null)" = amdgpu ] || continue
+  grep -qx junction "$h"/temp*_label 2>/dev/null || continue
+  L=$(for l in "$h"/temp*_label; do echo "$(cat "$l") $(( $(cat "${l%_label}_input") / 1000 ))"; done)
+  printf '%s\n' "$L" | grep '^edge '; printf '%s\n' "$L" | grep -v '^edge '
+  exit 0
+done
+command -v nvidia-smi >/dev/null &&
+  nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits 2>/dev/null | head -1 | sed 's/^/gpu /'
