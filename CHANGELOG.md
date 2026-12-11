@@ -14,6 +14,11 @@ archived); the entries below list only what applies to Arch Linux.
 
 ---
 
+## [2.4.0] — 2026-12-11
+### Changed
+- **The bar clock now shows the date next to the time** (e.g. `Fri 11 Dec  23:07`). Clicking it
+  still switches to the long date with the year; hovering still shows the calendar.
+
 ## [2.3.0] — 2026-12-09
 ### Changed
 - **Arch Linux now has its own repository** — this one. The combined Arch Linux +

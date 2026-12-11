@@ -38,7 +38,7 @@
   },
 
   "clock": {
-    "format": "󰥔  {:%H:%M}",
+    "format": "󰥔  {:%a %d %b  %H:%M}",
     "format-alt": "󰃭  {:%a %d %b %Y}",
     "tooltip-format": "<tt><small>{calendar}</small></tt>",
     "calendar": {
