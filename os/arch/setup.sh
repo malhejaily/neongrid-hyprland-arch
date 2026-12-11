@@ -18,5 +18,11 @@ fi
 for s in NetworkManager bluetooth; do
   systemctl list-unit-files "$s.service" >/dev/null 2>&1 && systemctl enable "$s.service"
 done
+# USB guard icon: let the user who ran sudo list devices (read-only; trusting a device still asks
+# for a password). Only when usbguard is installed — the package is optional.
+if command -v usbguard >/dev/null 2>&1 && [ -n "$SUDO_USER" ] && [ "$SUDO_USER" != root ]; then
+  usbguard add-user "$SUDO_USER" --devices list,listen &&
+    { systemctl is-active --quiet usbguard.service && systemctl restart usbguard.service || true; }
+fi
 # Sleep is left ON here (it's only disabled on FreeBSD, where amdgpu can't resume).
 exit 0

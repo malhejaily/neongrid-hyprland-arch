@@ -26,6 +26,7 @@ custom/net|Network speed|right||
 pulseaudio|Volume|right|󰕾  Open audio mixer|foot -T mixer -e ~/.config/neongrid/os/bin/mixer
 custom/devbattery|Device battery|right||
 custom/printq|Print queue|right||
+custom/usbguard|USB guard|right||
 custom/updates|Updates|right|󰑐  Check for updates now|pkill -RTMIN+8 waybar
 idle_inhibitor|Keep awake|right||
 tray|Tray (Wi-Fi, Bluetooth, USB)|right||

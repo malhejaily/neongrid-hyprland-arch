@@ -1,0 +1,110 @@
+#!/bin/sh
+# USB guard for the bar (needs the usbguard package and its service running).
+#   usb-guard status   waybar JSON: shield icon, count of blocked devices, tooltip with their names;
+#                      sends a notification when a new device is blocked
+#   usb-guard menu     pick a blocked device: trust it permanently, allow it until unplugged,
+#                      or keep it blocked (opened by clicking the icon)
+# Reading the device list needs no password once your user may list devices (one-time):
+#   sudo usbguard add-user "$USER" --devices list,listen
+# Trusting a device always asks for your password (pkexec), so a program running as you
+# cannot silently trust a device.
+# Everything a USB device reports about itself (name, IDs) is untrusted text: it is reduced to
+# plain characters before it is shown, and only the numeric device id is ever passed on.
+command -v usbguard >/dev/null || { echo; exit 0; }
+SEEN="${XDG_RUNTIME_DIR:-/tmp}/neongrid-usbguard-seen"
+
+# blocked → one line per blocked device: id|vendor:product|name|what it claims to be|warning
+blocked() {
+  LC_ALL=C usbguard list-devices -b 2>/dev/null | awk '
+    function kind(c) {
+      if (c == "08") return "storage";      if (c == "03") return "keyboard/mouse"
+      if (c == "01") return "audio";        if (c == "09") return "hub"
+      if (c == "0e") return "camera";       if (c == "06") return "phone/camera files"
+      if (c == "07") return "printer";      if (c == "e0") return "wireless adapter"
+      if (c == "02" || c == "0a") return "network/serial"
+      if (c == "0b") return "smart card";   return "other"
+    }
+    {
+      id = $1; sub(/:$/, "", id); if (id !~ /^[0-9]+$/) next
+      vp = ""; if (match($0, / id [0-9a-fA-F]+:[0-9a-fA-F]+ /)) vp = substr($0, RSTART + 4, RLENGTH - 5)
+      name = ""; if (match($0, / name "([^"\\]|\\.)*" /)) name = substr($0, RSTART + 7, RLENGTH - 9)
+      gsub(/[^A-Za-z0-9 ._+()\/-]/, "", name); gsub(/^ +| +$/, "", name); name = substr(name, 1, 40)
+      if (name == "") name = "USB device"
+      kinds = ""; hid = 0; n = 0; split("", seen)
+      if (match($0, / with-interface .* with-connect-type/)) {
+        s = substr($0, RSTART + 16, RLENGTH - 34); gsub(/[{}]/, " ", s); m = split(s, a, " ")
+        for (i = 1; i <= m; i++) {
+          c = tolower(substr(a[i], 1, 2)); k = kind(c)
+          if (c == "03") hid = 1
+          if (!(k in seen)) { seen[k] = 1; n++; kinds = kinds (kinds == "" ? "" : " + ") k }
+        }
+      }
+      if (kinds == "") kinds = "unknown type"
+      # A device that is a keyboard AND something else (e.g. a "USB stick" that can also type) is suspicious
+      warn = (hid && n > 1) ? "also acts as a keyboard" : ""
+      printf "%s|%s|%s|%s|%s\n", id, vp, name, kinds, warn
+    }'
+}
+
+pick() { # pick PROMPT LINES < choices
+  pkill -x wofi && exit 0
+  wofi --dmenu --prompt "$1" --location top_right --xoffset -14 --yoffset 52 --width 520 \
+       --lines "$2" --cache-file /dev/null --insensitive \
+       -D single_click=true -D hide_search=true -D hide_scroll=true 2>/dev/null
+}
+
+case "$1" in
+  status)
+    # No answer from the service: not running, or this user may not list devices yet
+    if ! OUT=$(LC_ALL=C usbguard list-devices -b 2>&1); then
+      if pgrep -x usbguard-daemon >/dev/null; then
+        printf '{"text":"󰒃","tooltip":"USB guard: no permission to list devices.\\nRun once: sudo usbguard add-user %s --devices list,listen","class":"off"}\n' "$(id -un)"
+      else echo; fi
+      exit 0
+    fi
+    LIST=$(blocked); N=$(printf '%s\n' "$LIST" | grep -c .)
+    # Notify once for each newly blocked device
+    touch "$SEEN"
+    printf '%s\n' "$LIST" | while IFS='|' read -r id vp name kinds warn; do
+      [ -n "$id" ] || continue
+      grep -qxF "$id" "$SEEN" && continue
+      notify-send -a "USB guard" -i drive-removable-media -u "$( [ -n "$warn" ] && echo critical || echo normal)" \
+        "USB device blocked" "$name — $kinds${warn:+ ⚠ $warn}. Click the shield on the bar to trust it."
+    done
+    printf '%s\n' "$LIST" | cut -d'|' -f1 | grep . > "$SEEN.new"; mv "$SEEN.new" "$SEEN"
+    if [ "$N" -eq 0 ]; then
+      printf '{"text":"󰒃","tooltip":"USB guard: on — new USB devices are blocked until you trust them","class":"ok"}\n'
+    else
+      TIP=$(printf '%s\n' "$LIST" | awk -F'|' '{printf "%s — %s%s\\n", $3, $4, ($5 != "" ? " ⚠ " $5 : "")}')
+      printf '{"text":"󰒃  %s","tooltip":"Blocked USB device%s:\\n%sClick: trust or allow","class":"blocked"}\n' \
+        "$N" "$( [ "$N" = 1 ] || echo s)" "$TIP"
+    fi
+    ;;
+  menu)
+    LIST=$(blocked); N=$(printf '%s\n' "$LIST" | grep -c .)
+    [ "$N" -eq 0 ] && { notify-send -a "USB guard" -i security-high "USB guard" "No blocked USB devices"; exit 0; }
+    if [ "$N" -eq 1 ]; then ROW=$LIST
+    else
+      SEL=$(printf '%s\n' "$LIST" | awk -F'|' '{printf "󰕓  %s — %s  (%s)  #%s\n", $3, $4, $2, $1}' | pick "Blocked USB devices" "$N") || exit 0
+      ID=${SEL##*#}; ROW=$(printf '%s\n' "$LIST" | awk -F'|' -v i="$ID" '$1 == i')
+    fi
+    IFS='|' read -r ID VP NAME KINDS WARN <<EOF
+$ROW
+EOF
+    case "$ID" in ''|*[!0-9]*) exit 1 ;; esac
+    PERM="󰄬  Trust permanently"; ONCE="󰥔  Allow until unplugged"; KEEP="󰜺  Keep blocked"
+    SEL=$(printf '%s\n%s\n%s\n' "$PERM" "$ONCE" "$KEEP" | pick "$NAME — $KINDS${WARN:+ ⚠ $WARN}" 3) || exit 0
+    case "$SEL" in "$PERM") FLAG=-p ;; "$ONCE") FLAG="" ;; *) exit 0 ;; esac
+    # The device must still be the one that was picked (ids are reused after a re-plug)
+    NOW=$(blocked | awk -F'|' -v i="$ID" '$1 == i {print $2 "|" $3}')
+    [ "$NOW" = "$VP|$NAME" ] || { notify-send -a "USB guard" "USB guard" "That device is gone or changed — nothing was allowed"; exit 1; }
+    # shellcheck disable=SC2086
+    if ${USBGUARD_ELEVATE:-pkexec} usbguard allow-device "$ID" $FLAG; then
+      notify-send -a "USB guard" -i security-high "USB device allowed" \
+        "$NAME — $( [ -n "$FLAG" ] && echo "trusted permanently" || echo "allowed until it is unplugged")"
+    else
+      notify-send -a "USB guard" -i dialog-error "USB guard" "$NAME was not allowed (cancelled or failed)"
+    fi
+    ;;
+  *) sed -n '2,6p' "$0"; exit 1 ;;
+esac

@@ -177,6 +177,7 @@ Screenshots are saved in `~/Pictures/Screenshots` and copied to the clipboard.
 | Volume | Volume % | Mute | Menu → open mixer |
 | Device battery | Wireless mouse / keyboard / headset battery (lowest shown) | — | Icon menu |
 | Print queue | Jobs printing (hidden when idle) | Printer settings | Icon menu |
+| USB guard | Shield; turns amber with a count when a new USB device is blocked (optional, needs `usbguard`) | **Trust permanently / allow until unplugged** (asks for your password) | Icon menu |
 | Updates | Pending updates (✓ when up to date) | Update everything | Menu → check now |
 | Keep awake | ☕ glows when the screen won't lock | Toggle | Icon menu |
 | **◀ arrow** | Your hidden icons — **hover** to slide them out | — | Show / hide list + **Arrange icons** |

@@ -14,6 +14,19 @@ archived); the entries below list only what applies to Arch Linux.
 
 ---
 
+## [2.5.0] — 2026-12-11
+### Added
+- **USB guard icon on the bar** (optional — needs the `usbguard` package and service). When a
+  new USB device is plugged in and blocked you get a notification and the shield turns amber; click
+  it to **trust the device permanently**, allow it until unplugged, or keep it blocked. It shows what
+  the device claims to be (storage, keyboard…) and warns when a storage device also acts as a
+  keyboard. Trusting always asks for your password. One-time setup:
+  `sudo usbguard add-user "$USER" --devices list,listen`, then restart `usbguard`.
+
+### Changed
+- **Firefox is no longer installed by default.** The package list no longer includes a
+  web browser; install the one you prefer.
+
 ## [2.4.0] — 2026-12-11
 ### Changed
 - **The bar clock now shows the date next to the time** (e.g. `Fri 11 Dec  23:07`). Clicking it

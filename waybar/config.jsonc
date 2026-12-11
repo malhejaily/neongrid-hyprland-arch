@@ -157,6 +157,14 @@
     "on-click-right": "~/.config/waybar/scripts/bar.sh menu custom/printq"
   },
 
+  "custom/usbguard": {
+    "exec": "~/.config/neongrid/os/bin/usb-guard status",
+    "return-type": "json",
+    "interval": 3,
+    "on-click": "~/.config/neongrid/os/bin/usb-guard menu",
+    "on-click-right": "~/.config/waybar/scripts/bar.sh menu custom/usbguard"
+  },
+
   "custom/updates": {
     "exec": "~/.config/waybar/scripts/updates.sh",
     "return-type": "json",

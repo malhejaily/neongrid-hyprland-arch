@@ -24,7 +24,7 @@ tooltip label { color: #c8f7ff; }
 
 /* Every module is a glowing "chip" */
 #custom-launcher, #workspaces, #window, #clock, #custom-weather, #cpu, #memory, #disk,
-#custom-reveal, #custom-cputemp, #custom-gputemp, #custom-net, #pulseaudio, #custom-devbattery, #custom-printq, #custom-updates, #idle_inhibitor, #tray, #custom-notifications, #custom-power {
+#custom-reveal, #custom-cputemp, #custom-gputemp, #custom-net, #pulseaudio, #custom-devbattery, #custom-printq, #custom-usbguard, #custom-updates, #idle_inhibitor, #tray, #custom-notifications, #custom-power {
   background: rgba(10, 16, 28, 0.75);
   border: 1px solid rgba(0, 229, 255, 0.25);
   border-radius: 10px;
@@ -98,6 +98,9 @@ window#waybar.empty #window { background: transparent; border-color: transparent
 #disk            { color: #c8f7ff; }
 #custom-devbattery { color: #39ff88; text-shadow: 0 0 6px rgba(57, 255, 136, 0.7); }
 #custom-printq   { color: #00e5ff; border-color: rgba(0, 229, 255, 0.7); }
+#custom-usbguard { color: #39ff88; }
+#custom-usbguard.off { color: #5c7a8a; text-shadow: none; }
+#custom-usbguard.blocked { color: #ffb000; text-shadow: 0 0 8px rgba(255, 176, 0, 0.9); border-color: rgba(255, 176, 0, 0.6); }
 #idle_inhibitor  { color: #5c7a8a; text-shadow: none; }
 #idle_inhibitor.activated { color: #ffb000; text-shadow: 0 0 8px rgba(255, 176, 0, 0.9); border-color: rgba(255, 176, 0, 0.6); }
 #custom-updates.updated { color: #5c7a8a; text-shadow: none; }

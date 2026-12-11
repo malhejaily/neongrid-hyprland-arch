@@ -9,4 +9,4 @@ pipewire pipewire-pulse wireplumber pacman-contrib python-gobject
 network-manager-applet blueman udiskie
 ttf-jetbrains-mono-nerd otf-font-awesome papirus-icon-theme
 # AUR: wlogout ttf-orbitron bibata-cursor-theme ncpamixer tty-clock cbonsai
-xorg-xwayland firefox
+xorg-xwayland
