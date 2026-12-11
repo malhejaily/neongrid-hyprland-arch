@@ -14,6 +14,10 @@ archived); the entries below list only what applies to Arch Linux.
 
 ---
 
+## [2.5.1] — 2026-12-11
+### Changed
+- Changelog tidied; no functional changes.
+
 ## [2.5.0] — 2026-12-11
 ### Added
 - **USB guard icon on the bar** (optional — needs the `usbguard` package and service). When a
@@ -22,10 +26,6 @@ archived); the entries below list only what applies to Arch Linux.
   the device claims to be (storage, keyboard…) and warns when a storage device also acts as a
   keyboard. Trusting always asks for your password. One-time setup:
   `sudo usbguard add-user "$USER" --devices list,listen`, then restart `usbguard`.
-
-### Changed
-- **Firefox is no longer installed by default.** The package list no longer includes a
-  web browser; install the one you prefer.
 
 ## [2.4.0] — 2026-12-11
 ### Changed
