@@ -1,0 +1,5 @@
+# Print the selected files (or the hovered one) on the default printer
+[[mgr.prepend_keymap]]
+on   = "<C-p>"
+run  = 'shell -- set -- %s; [ $# -gt 0 ] || set -- %h; if lp "$@"; then notify-send "Printing" "$# file(s) sent to printer"; else notify-send -u critical "Print failed" "lp could not print the selection"; fi'
+desc = "Print selected files"

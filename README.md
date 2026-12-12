@@ -140,7 +140,7 @@ type your password, and press Enter.
 |---|---|---|---|
 | `SUPER + Return` | Terminal | `SUPER + Q` | Close window |
 | `SUPER + Space` | App launcher | `SUPER + F` | Fullscreen |
-| `SUPER + E` | File manager (yazi) | `SUPER + T` | Float / tile |
+| `SUPER + E` | File manager (yazi; `Ctrl+P` prints) | `SUPER + T` | Float / tile |
 | `SUPER + B` | System monitor | `SUPER + ←↑→↓` | Move focus |
 | `SUPER + M` | Music (cmus) | `SUPER + SHIFT + ←↑→↓` | Swap windows |
 | `SUPER + V` | Clipboard history | `SUPER + mouse drag` | Move (left) / resize (right) |

@@ -14,6 +14,16 @@ archived); the entries below list only what applies to Arch Linux.
 
 ---
 
+## [2.6.0] — 2026-12-12
+### Added
+- **Print from the file manager**: in yazi, `Ctrl+P` sends the selected files (or the hovered one)
+  to the default printer and shows a notification. Needs a printer set up in CUPS; PDFs, images and
+  text files print directly.
+### Fixed
+- **Opening a text file in yazi did nothing** when yazi was started with `SUPER + E`: `$EDITOR` is
+  only set in the shell, and yazi's fallback `vi` may not be installed. It now falls back to
+  neovim.
+
 ## [2.5.1] — 2026-12-11
 ### Changed
 - Changelog tidied; no functional changes.

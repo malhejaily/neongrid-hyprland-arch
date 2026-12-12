@@ -9,6 +9,11 @@ max_width = 1200
 max_height = 1800
 
 [opener]
+# Yazi started from the Super+E keybind has no $EDITOR (it is only set in the shell rc),
+# and the built-in fallback is plain `vi`, which may not be installed.
+edit = [
+  { run = '${EDITOR:-nvim} %s', block = true, desc = "$EDITOR", for = "unix" },
+]
 vlc = [
   { run = 'vlc %s', orphan = true, desc = "VLC", for = "unix" },
 ]
