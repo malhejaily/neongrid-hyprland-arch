@@ -14,6 +14,12 @@ archived); the entries below list only what applies to Arch Linux.
 
 ---
 
+## [2.10.0] — 2026-12-13
+### Added
+- **Welcome tour**: on the first login a ten-page guided tour explains the essential keys,
+  windows and workspaces, every part of the bar, screenshots and recordings, and where to change
+  settings. Most pages have a *Try it* button that opens the real thing. `SUPER + F1` reopens it.
+
 ## [2.9.0] — 2026-12-13
 ### Added
 - **Workspace names**: `SUPER + F2` (or right-click the workspace icons) gives the current

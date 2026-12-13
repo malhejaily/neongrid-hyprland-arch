@@ -195,7 +195,7 @@ hl.window_rule({
 })
 
 -- Small floating utility windows
-for _, cls in ipairs({ "pavucontrol", "org.pulseaudio.pavucontrol", "nwg-look", "imv", "swappy", "hyprland-run", "neongrid-updates", "neongrid-arrange" }) do
+for _, cls in ipairs({ "pavucontrol", "org.pulseaudio.pavucontrol", "nwg-look", "imv", "swappy", "hyprland-run", "neongrid-updates", "neongrid-arrange", "neongrid-tour" }) do
     hl.window_rule({
         name  = "float-" .. cls,
         match = { class = "^" .. cls .. "$" },
@@ -220,6 +220,7 @@ hl.bind(M .. " + R",           hl.dsp.exec_cmd("foot -T newsboat -e newsboat"))
 hl.bind(M .. " + N",           hl.dsp.exec_cmd("swaync-client -t -sw"))
 hl.bind(M .. " + V",           hl.dsp.exec_cmd(SCRIPTS .. "/clipboard.sh"))
 hl.bind(M .. " + slash",       hl.dsp.exec_cmd(SCRIPTS .. "/keybinds.sh"))
+hl.bind(M .. " + F1",          hl.dsp.exec_cmd("python3 -I " .. SCRIPTS .. "/tour.py"))   -- welcome tour
 hl.bind(M .. " + I",           hl.dsp.exec_cmd("sh -c '[ -x ~/.config/neongrid/os/bin/wifi-menu ] && exec ~/.config/neongrid/os/bin/wifi-menu'"))
 hl.bind(M .. " + W",           hl.dsp.exec_cmd(SCRIPTS .. "/wallpaper.sh"))
 hl.bind(M .. " + SHIFT + W",   hl.dsp.exec_cmd(SCRIPTS .. "/wallpaper.sh random"))

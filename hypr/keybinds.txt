@@ -10,6 +10,7 @@ SUPER + R             RSS reader (newsboat)
 SUPER + N             notification center
 SUPER + V             clipboard history
 SUPER + /             this cheat-sheet
+SUPER + F1            welcome tour
 SUPER + W             wallpaper picker
 SUPER + SHIFT + W     random wallpaper
 ━━━━━━━━━━━━━━━  WINDOWS  ━━━━━━━━━━━━

@@ -44,3 +44,6 @@ for p in /usr/local/libexec/hyprpolkitagent /usr/lib/hyprpolkitagent/hyprpolkita
 done
 
 sleep 2 && notify-send -i preferences-desktop-display "NEON//GRID ONLINE" "Welcome back, $(id -un). SUPER + / shows keybinds." &
+
+# Welcome tour on the very first login (afterwards: SUPER + F1)
+( sleep 3; python3 -I "$HOME/.config/hypr/scripts/tour.py" --first ) >/dev/null 2>&1 &

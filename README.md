@@ -123,6 +123,8 @@ type your password, and press Enter.
 
 ## First login
 
+0. A **welcome tour** opens by itself on your first login: ten short pages on the keys, the bar
+   and where things are saved, most with a *Try it* button. Reopen it any time with **`SUPER + F1`**.
 1. Press **`SUPER + /`** — a cheat-sheet of every shortcut. (`SUPER` is the Windows key.)
 2. Press **`SUPER + Return`** to open a terminal, **`SUPER + Space`** to launch apps.
 3. Press **`SUPER + W`** to choose a wallpaper.
