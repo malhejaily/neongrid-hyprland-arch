@@ -86,7 +86,7 @@ case "$1" in
     RIGHT=$(printf '%s\n' "$VIS_R" | awk 'BEGIN{p=0} $0 == "tray" && !p {print "group/hidden"; p=1} NF {print} END{if (!p) print "group/hidden"}')
     {
       echo '{'
-      printf '  "modules-center": [%s],\n' "$( { echo clock; printf '%s\n' "$VIS_C"; } | grep . | jlist)"
+      printf '  "modules-center": [%s],\n' "$( { echo clock; echo custom/timer; printf '%s\n' "$VIS_C"; } | grep . | jlist)"
       printf '  "modules-right": [%s],\n' "$( { printf '%s\n' "$RIGHT"; echo custom/power; } | grep . | jlist)"
       echo '  "group/hidden": {'
       echo '    "orientation": "inherit",'

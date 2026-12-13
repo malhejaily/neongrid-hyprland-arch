@@ -14,6 +14,13 @@ archived); the entries below list only what applies to Arch Linux.
 
 ---
 
+## [2.7.0] — 2026-12-13
+### Added
+- **Timers on the bar clock**: right-click the clock for a **countdown** (presets, or type `90`,
+  `20m`, `1h30m`, `45s`), an **alarm** (`07:30`, `7:30pm`) or a **stopwatch**. A chip next to the
+  clock shows the time left while one runs; when time is up it turns red, a notification appears
+  and the alarm sound plays until you click the chip. Timers survive a bar restart or re-login.
+  New package: the freedesktop sound theme (for the alarm sound).
 ## [2.6.0] — 2026-12-12
 ### Added
 - **Print from the file manager**: in yazi, `Ctrl+P` sends the selected files (or the hovered one)

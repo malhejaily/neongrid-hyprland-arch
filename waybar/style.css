@@ -23,7 +23,7 @@ tooltip {
 tooltip label { color: #c8f7ff; }
 
 /* Every module is a glowing "chip" */
-#custom-launcher, #workspaces, #window, #clock, #custom-weather, #cpu, #memory, #disk,
+#custom-launcher, #workspaces, #window, #clock, #custom-timer, #custom-weather, #cpu, #memory, #disk,
 #custom-reveal, #custom-cputemp, #custom-gputemp, #custom-net, #pulseaudio, #custom-devbattery, #custom-printq, #custom-usbguard, #custom-updates, #idle_inhibitor, #tray, #custom-notifications, #custom-power {
   background: rgba(10, 16, 28, 0.75);
   border: 1px solid rgba(0, 229, 255, 0.25);
@@ -66,6 +66,15 @@ window#waybar.empty #window { background: transparent; border-color: transparent
   color: #00e5ff;
   border-color: rgba(0, 229, 255, 0.6);
 }
+#custom-timer {
+  font-family: "Orbitron", "JetBrainsMono Nerd Font";
+  font-size: 13px;
+  color: #39ff88;
+  text-shadow: 0 0 6px rgba(57, 255, 136, 0.7);
+  border-color: rgba(57, 255, 136, 0.5);
+}
+#custom-timer.soon { color: #ffb000; text-shadow: 0 0 8px rgba(255, 176, 0, 0.9); border-color: rgba(255, 176, 0, 0.6); }
+#custom-timer.done { color: #ff3860; animation: blink 0.8s steps(2) infinite; }
 #custom-weather { color: #ffb000; text-shadow: 0 0 6px rgba(255, 176, 0, 0.7); }
 
 #cpu    { color: #00e5ff; }

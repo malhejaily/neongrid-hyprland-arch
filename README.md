@@ -40,7 +40,7 @@ a full status bar, and a set of terminal apps for everyday use. One installer se
 |---|---|
 | Window manager | **Hyprland** (Lua config: `hypr/hyprland.lua`) — tiling, animations, blur, scratchpad |
 | Login screen | **ly** (terminal-style login manager), NumLock on at boot |
-| Status bar | **waybar** — workspaces, date + clock + calendar, weather, now playing with ⏮ ⏯ ⏭ buttons and a scrolling title, CPU, RAM, free disk, temperatures, network, volume, print queue, **pending updates**, keep-awake toggle, tray, notifications, power. Icons can be hidden behind an arrow and reordered by drag & drop |
+| Status bar | **waybar** — workspaces, date + clock + calendar, **countdown / alarm / stopwatch**, weather, now playing with ⏮ ⏯ ⏭ buttons and a scrolling title, CPU, RAM, free disk, temperatures, network, volume, print queue, **pending updates**, keep-awake toggle, tray, notifications, power. Icons can be hidden behind an arrow and reordered by drag & drop |
 | App launcher, clipboard, cheat-sheet | **wofi** |
 | Notifications | **swaync** |
 | Lock, idle, wallpaper | **hyprlock** (locks after 10 min idle), **hypridle**, **hyprpaper** + wallpaper picker with thumbnails |
@@ -167,7 +167,8 @@ Screenshots are saved in `~/Pictures/Screenshots` and copied to the clipboard.
 | Icon | Shows | Click | Right-click |
 |---|---|---|---|
 | 󰣇 Launcher | — | App launcher | Keybind cheat-sheet |
-| Clock | Time (calendar on hover) | Switch to date | — |
+| Clock | Date and time (calendar on hover) | Switch to date | **Timer menu**: countdown, alarm, stopwatch |
+| Timer | Only while a timer runs: time left, alarm time or stopwatch; turns red and rings when time is up | Dismiss when ringing, otherwise the timer menu | Timer menu |
 | Weather | Temperature (forecast on hover) | Full forecast in a terminal | Icon menu |
 | ⏮ ⏯ ⏭ + title | Now playing in any app (YouTube, VLC, cmus…); long titles scroll in their reading direction | Buttons control playback; scroll on the title = next / previous | Icon menu |
 | CPU / RAM | Usage % (amber / red when high) | btop | Icon menu |
