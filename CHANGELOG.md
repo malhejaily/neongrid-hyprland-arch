@@ -24,7 +24,8 @@ archived); the entries below list only what applies to Arch Linux.
   hours:minutes left. Click it to use your location automatically or type a city or coordinates; choose the
   calculation method (Muslim World League, Umm al-Qura, Egyptian, Karachi, ISNA) and the Asr
   school. The times are calculated on your machine. At prayer time: a notification, three beeps
-  and a flashing chip (no adhan); click the chip to stop the flashing.
+  and a flashing chip (no adhan); click the chip to stop the flashing. *Test the alert* in the
+  menu shows it on demand.
 
 ## [2.7.0] — 2026-12-13
 ### Added

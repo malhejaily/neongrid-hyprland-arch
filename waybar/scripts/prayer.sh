@@ -5,6 +5,7 @@
 #   prayer.sh click         flashing chip: dismiss; otherwise open the menu
 #   prayer.sh locate [PLACE]    no PLACE = from your IP address; PLACE = a city, or "LAT,LON"
 #   prayer.sh times         today's times as text
+#   prayer.sh test          show the alert now (notification, beeps, flashing chip)
 # Times are calculated on this machine from the coordinates (no network needed once the location
 # is set). Setting the location needs the network once: automatic detection asks wttr.in (the
 # weather icon's service), a typed city is looked up with Open-Meteo's geocoder; typed
@@ -87,7 +88,7 @@ beep() { # three short beeps (silent if no sound theme is installed)
     [ -f "$s/freedesktop/stereo/bell.oga" ] && SND="$s/freedesktop/stereo/bell.oga"
   done
   [ -n "$SND" ] && command -v paplay >/dev/null || return 0
-  ( paplay "$SND"; paplay "$SND"; paplay "$SND" ) >/dev/null 2>&1 &
+  ( for i in 1 2 3; do paplay "$SND"; sleep 0.45; done ) >/dev/null 2>&1 &
 }
 
 case "$1" in
@@ -170,7 +171,15 @@ EOF
     say "Prayer times set" "$NAME\n$(ptimes | awk '$1 != "Sunrise" { printf "%s %s   ", $1, $2 }')" ;;
 
   click)
-    if [ -s "$FLASH" ]; then rm -f "$FLASH"; else exec "$0" menu; fi ;;
+    if [ -s "$FLASH" ]; then rm -f "$FLASH"; pkill -RTMIN+10 waybar; else exec "$0" menu; fi ;;
+
+  test)   # show what happens at prayer time, using the next prayer's name
+    [ -n "$(get LAT)" ] || exit 1
+    N=$(ptimes | awk -v n="$(date '+%H %M' | awk '{ print $1 * 60 + $2 }')" '$1 != "Sunrise" && $3 > n { print $1, $2; exit }')
+    [ -n "$N" ] || N=$(ptimes 1 | awk 'NR == 1 { print $1, $2 }')      # after Isha: tomorrow's Fajr
+    set -- $N
+    echo "$(( $(date +%s) + 180 ))|$1|$2" > "$FLASH"
+    say -t 60000 "󱠧  $1" "It is time for $1 ($2)  — this is a test"; beep; pkill -RTMIN+10 waybar ;;
 
   menu)
     pkill -x wofi && exit 0      # a menu is already open: this click closes it
@@ -182,8 +191,8 @@ EOF
     METH="󰃭  Method: $(method_name "$(get METHOD)")  (click to change)"
     if [ "$(get ASR)" = hanafi ]; then ASRL="󰖛  Asr: Hanafi  (click to change)"; else ASRL="󰖛  Asr: standard  (click to change)"; fi
     if [ "$(get ALERT)" = off ]; then AL="󰂛  Alert at prayer time: off"; else AL="󰂚  Alert at prayer time: on"; fi
-    OFF="󰅖  Turn off prayer times"
-    if [ -n "$(get LAT)" ]; then LIST=$(printf '%s\n' "$AUTO" "$TYPE" "$METH" "$ASRL" "$AL" "$OFF"); P="$(get NAME)"
+    OFF="󰅖  Turn off prayer times"; TST="󰐊  Test the alert"
+    if [ -n "$(get LAT)" ]; then LIST=$(printf '%s\n' "$AUTO" "$TYPE" "$METH" "$ASRL" "$AL" "$TST" "$OFF"); P="$(get NAME)"
     else LIST=$(printf '%s\n' "$AUTO" "$TYPE"); P="Prayer times — choose a location"; fi
     SEL=$(printf '%s\n' "$LIST" | pick "$P" "$(printf '%s\n' "$LIST" | grep -c .)" -D single_click=true -D hide_search=true) || exit 0
     case "$SEL" in
@@ -193,6 +202,7 @@ EOF
       "$METH") put METHOD "$NM"; exec "$0" menu ;;
       "$ASRL") if [ "$(get ASR)" = hanafi ]; then put ASR standard; else put ASR hanafi; fi; exec "$0" menu ;;
       "$AL")   if [ "$(get ALERT)" = off ]; then put ALERT on; else put ALERT off; fi; exec "$0" menu ;;
+      "$TST")  exec "$0" test ;;
       "$OFF")  rm -f "$CONF" "$FLASH" "$DONE" ;;
     esac ;;
   *) sed -n '2,10p' "$0"; exit 1 ;;

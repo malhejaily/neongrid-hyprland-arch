@@ -70,6 +70,7 @@
     "exec": "~/.config/waybar/scripts/prayer.sh status",
     "return-type": "json",
     "interval": 20,
+    "signal": 10,
     "on-click": "~/.config/waybar/scripts/prayer.sh click",
     "on-click-right": "~/.config/waybar/scripts/bar.sh menu custom/prayer"
   },
