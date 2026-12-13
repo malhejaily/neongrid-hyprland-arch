@@ -264,6 +264,7 @@ hl.bind(M .. " + mouse:273",   hl.dsp.window.resize(), { mouse = true })
 -- Screenshots
 hl.bind("Print",               hl.dsp.exec_cmd(SCRIPTS .. "/screenshot.sh area"))
 hl.bind("SHIFT + Print",       hl.dsp.exec_cmd(SCRIPTS .. "/screenshot.sh full"))
+hl.bind("CTRL + Print",        hl.dsp.exec_cmd(SCRIPTS .. "/record.sh toggle"))   -- record menu / stop recording
 
 -- Media / volume (pamixer works on PulseAudio and PipeWire-Pulse)
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("pamixer -i 5"),            { locked = true, repeating = true })

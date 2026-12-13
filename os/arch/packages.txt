@@ -4,7 +4,7 @@ foot zsh zsh-autosuggestions zsh-syntax-highlighting starship zoxide fzf eza bat
 yazi chafa ffmpegthumbnailer poppler 7zip neovim lazygit git
 btop fastfetch cava cmus newsboat calcurse tealdeer glow pamixer playerctl
 duf dust procs gping cmatrix mpv imv zathura w3m
-grim slurp swappy wl-clipboard cliphist libnotify jq curl imagemagick sound-theme-freedesktop
+grim slurp swappy wf-recorder wl-clipboard cliphist libnotify jq curl imagemagick sound-theme-freedesktop
 pipewire pipewire-pulse wireplumber pacman-contrib python-gobject
 network-manager-applet blueman udiskie
 ttf-jetbrains-mono-nerd otf-font-awesome papirus-icon-theme

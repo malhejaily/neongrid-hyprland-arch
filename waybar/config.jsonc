@@ -65,6 +65,15 @@
     "on-click-right": "~/.config/waybar/scripts/bar.sh menu custom/weather"
   },
 
+  // Prayer times — its own icon; click it to choose a location and the calculation method
+  "custom/prayer": {
+    "exec": "~/.config/waybar/scripts/prayer.sh status",
+    "return-type": "json",
+    "interval": 20,
+    "on-click": "~/.config/waybar/scripts/prayer.sh click",
+    "on-click-right": "~/.config/waybar/scripts/bar.sh menu custom/prayer"
+  },
+
   "group/media": {
     "orientation": "horizontal",
     "modules": ["custom/media-prev", "custom/media-toggle", "custom/media-next", "custom/media"]
@@ -173,6 +182,15 @@
     "interval": 3,
     "on-click": "~/.config/neongrid/os/bin/usb-guard menu",
     "on-click-right": "~/.config/waybar/scripts/bar.sh menu custom/usbguard"
+  },
+
+  // Screen recording — camera icon; red with the elapsed time while recording (click to stop)
+  "custom/record": {
+    "exec": "~/.config/hypr/scripts/record.sh status",
+    "return-type": "json",
+    "interval": 1,
+    "on-click": "~/.config/hypr/scripts/record.sh toggle",
+    "on-click-right": "~/.config/waybar/scripts/bar.sh menu custom/record"
   },
 
   "custom/updates": {

@@ -36,3 +36,4 @@ SUPER + SHIFT + R     reload config
 SUPER + SHIFT + E     exit Hyprland
 Print                 screenshot area (annotate)
 SHIFT + Print         screenshot full screen
+CTRL + Print          screen recording: menu / stop

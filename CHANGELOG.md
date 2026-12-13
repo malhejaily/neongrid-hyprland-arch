@@ -14,6 +14,18 @@ archived); the entries below list only what applies to Arch Linux.
 
 ---
 
+## [2.8.0] — 2026-12-13
+### Added
+- **Screen recording**: a camera icon on the bar (or `CTRL + Print`) records a region or the whole
+  screen, with no sound, system audio or the microphone. While recording, the icon turns red and
+  shows the elapsed time; click it to stop. Videos are saved to `~/Videos/Recordings` and the path
+  is copied to the clipboard. New package: `wf-recorder`.
+- **Prayer times on the bar**: a mosque icon showing the next prayer, its time and the
+  hours:minutes left. Click it to use your location automatically or type a city or coordinates; choose the
+  calculation method (Muslim World League, Umm al-Qura, Egyptian, Karachi, ISNA) and the Asr
+  school. The times are calculated on your machine. At prayer time: a notification, three beeps
+  and a flashing chip (no adhan); click the chip to stop the flashing.
+
 ## [2.7.0] — 2026-12-13
 ### Added
 - **Timers on the bar clock**: right-click the clock for a **countdown** (presets, or type `90`,

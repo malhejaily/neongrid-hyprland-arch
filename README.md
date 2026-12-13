@@ -40,7 +40,7 @@ a full status bar, and a set of terminal apps for everyday use. One installer se
 |---|---|
 | Window manager | **Hyprland** (Lua config: `hypr/hyprland.lua`) — tiling, animations, blur, scratchpad |
 | Login screen | **ly** (terminal-style login manager), NumLock on at boot |
-| Status bar | **waybar** — workspaces, date + clock + calendar, **countdown / alarm / stopwatch**, weather, now playing with ⏮ ⏯ ⏭ buttons and a scrolling title, CPU, RAM, free disk, temperatures, network, volume, print queue, **pending updates**, keep-awake toggle, tray, notifications, power. Icons can be hidden behind an arrow and reordered by drag & drop |
+| Status bar | **waybar** — workspaces, date + clock + calendar, **countdown / alarm / stopwatch**, weather, **prayer times**, now playing with ⏮ ⏯ ⏭ buttons and a scrolling title, CPU, RAM, free disk, temperatures, network, volume, print queue, **pending updates**, **screen recording**, keep-awake toggle, tray, notifications, power. Icons can be hidden behind an arrow and reordered by drag & drop |
 | App launcher, clipboard, cheat-sheet | **wofi** |
 | Notifications | **swaync** |
 | Lock, idle, wallpaper | **hyprlock** (locks after 10 min idle), **hypridle**, **hyprpaper** + wallpaper picker with thumbnails |
@@ -170,6 +170,7 @@ Screenshots are saved in `~/Pictures/Screenshots` and copied to the clipboard.
 | Clock | Date and time (calendar on hover) | Switch to date | **Timer menu**: countdown, alarm, stopwatch |
 | Timer | Only while a timer runs: time left, alarm time or stopwatch; turns red and rings when time is up | Dismiss when ringing, otherwise the timer menu | Timer menu |
 | Weather | Temperature (forecast on hover) | Full forecast in a terminal | Icon menu |
+| Prayer times | Its own mosque icon: next prayer, its time and the hours:minutes left (all of today's times on hover) | Settings: **use my location** or **type a city / coordinates**, calculation method, Asr school, alert on/off. Flashing at prayer time: click to stop | Icon menu |
 | ⏮ ⏯ ⏭ + title | Now playing in any app (YouTube, VLC, cmus…); long titles scroll in their reading direction | Buttons control playback; scroll on the title = next / previous | Icon menu |
 | CPU / RAM | Usage % (amber / red when high) | btop | Icon menu |
 | Disk | Free space on `/` | Disk overview (duf) | Icon menu |
@@ -178,6 +179,7 @@ Screenshots are saved in `~/Pictures/Screenshots` and copied to the clipboard.
 | Volume | Volume % | Mute | Menu → open mixer |
 | Device battery | Wireless mouse / keyboard / headset battery (lowest shown) | — | Icon menu |
 | Print queue | Jobs printing (hidden when idle) | Printer settings | Icon menu |
+| Screen recording | Camera; red with the elapsed time while recording | **Record a region or the screen** (choose the sound: none, system audio, microphone); click again to stop | Icon menu |
 | USB guard | Shield; turns amber with a count when a new USB device is blocked (optional, needs `usbguard`) | **Trust permanently / allow until unplugged** (asks for your password) | Icon menu |
 | Updates | Pending updates (✓ when up to date) | Update everything | Menu → check now |
 | Keep awake | ☕ glows when the screen won't lock | Toggle | Icon menu |

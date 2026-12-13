@@ -16,6 +16,7 @@ mkdir -p "$(dirname "$STATE")" "$(dirname "$LAYOUT")"; touch "$STATE"
 # Hover the ◀ arrow (it sits just left of the tray) to slide the hidden icons out.
 # Hideable icons, in bar order: module|label|where it lives when shown|extra menu item|its command
 MODULES='custom/weather|Weather|center||
+custom/prayer|Prayer times|center|󱠧  Prayer time settings…|~/.config/waybar/scripts/prayer.sh menu
 group/media|Now playing|center||
 cpu|CPU usage|right||
 memory|RAM usage|right||
@@ -26,6 +27,7 @@ custom/net|Network speed|right||
 pulseaudio|Volume|right|󰕾  Open audio mixer|foot -T mixer -e ~/.config/neongrid/os/bin/mixer
 custom/devbattery|Device battery|right||
 custom/printq|Print queue|right||
+custom/record|Screen recording|right||
 custom/usbguard|USB guard|right||
 custom/updates|Updates|right|󰑐  Check for updates now|pkill -RTMIN+8 waybar
 idle_inhibitor|Keep awake|right||
