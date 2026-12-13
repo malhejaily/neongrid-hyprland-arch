@@ -34,6 +34,15 @@ idle_inhibitor|Keep awake|right||
 tray|Tray (Wi-Fi, Bluetooth, USB)|right||
 custom/notifications|Notifications|right|󰂛  Toggle Do Not Disturb|swaync-client -d -sw'
 
+# Workspace icons (number|icon) — a workspace named with SUPER + F2 shows "icon  name"
+WS_ICONS='1|
+2|󰈹
+3|
+4|󰝚
+5|󰭹'
+WS_URGENT=''; WS_DEFAULT=''
+WS_NAMES="${XDG_STATE_HOME:-$HOME/.local/state}/neongrid/workspace-names"      # id|name per line
+
 # Drop items this OS can't provide (BAR_UNSUPPORTED in ~/.config/neongrid/os/platform.env),
 # so they are never on the bar, in the hidden drawer, or offered in the menus.
 BAR_UNSUPPORTED=""
@@ -90,6 +99,20 @@ case "$1" in
       echo '{'
       printf '  "modules-center": [%s],\n' "$( { echo clock; echo custom/timer; printf '%s\n' "$VIS_C"; } | grep . | jlist)"
       printf '  "modules-right": [%s],\n' "$( { printf '%s\n' "$RIGHT"; echo custom/power; } | grep . | jlist)"
+      # Workspaces: icons are looked up by workspace NAME, so a named workspace gets its own entry
+      echo '  "hyprland/workspaces": {'
+      echo '    "format": "{icon}",'
+      printf '    "format-icons": {'
+      printf '%s\n' "$WS_ICONS" | awk -F'|' '{ printf "\"%s\": \"%s\", ", $1, $2 }'
+      [ -s "$WS_NAMES" ] && awk -F'|' -v icons="$WS_ICONS" -v def="$WS_DEFAULT" '
+        BEGIN { n = split(icons, a, "\n"); for (i = 1; i <= n; i++) { split(a[i], kv, "|"); ic[kv[1]] = kv[2] } }
+        $1 ~ /^[0-9]+$/ && $2 != "" { gsub(/["\\]/, "", $2); i = (($1 in ic) ? ic[$1] : def); printf "\"%s\": \"%s%s\", ", $2, (i == "" ? "" : i "  "), $2 }' "$WS_NAMES"
+      printf '"urgent": "%s", "default": "%s"},\n' "$WS_URGENT" "$WS_DEFAULT"
+      echo '    "persistent-workspaces": { "*": 5 },'
+      echo '    "on-click-right": "~/.config/hypr/scripts/workspace-name.sh",'
+      echo "    \"on-scroll-up\": \"hyprctl dispatch 'hl.dsp.focus({workspace = \\\"e+1\\\"})'\","
+      echo "    \"on-scroll-down\": \"hyprctl dispatch 'hl.dsp.focus({workspace = \\\"e-1\\\"})'\""
+      echo '  },'
       echo '  "group/hidden": {'
       echo '    "orientation": "inherit",'
       echo '    "drawer": { "transition-duration": 350, "click-to-reveal": false, "transition-left-to-right": false, "children-class": "hidden-icon" },'

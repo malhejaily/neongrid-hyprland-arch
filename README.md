@@ -157,6 +157,10 @@ type your password, and press Enter.
 
 Screenshots are saved in `~/Pictures/Screenshots` and copied to the clipboard.
 
+**Name a workspace:** press `SUPER + F2` (or right-click the workspace icons) and pick or type a
+name such as `work` or `web`. It appears next to that workspace's icon on the bar and is
+remembered across logins. Choose *No name* to remove it.
+
 ---
 
 ## Status bar

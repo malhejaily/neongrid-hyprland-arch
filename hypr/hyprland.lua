@@ -243,6 +243,19 @@ for _, d in ipairs({ "left", "right", "up", "down" }) do
 end
 
 -- Workspaces
+-- Names given with SUPER + F2 (scripts/workspace-name.sh) are saved outside the repo, one
+-- "number|name" per line; a rule makes Hyprland use the name whenever it creates that workspace.
+do
+    local f = io.open((os.getenv("XDG_STATE_HOME") or (HOME .. "/.local/state")) .. "/neongrid/workspace-names")
+    if f then
+        for line in f:lines() do
+            local id, name = line:match("^(%d+)|(.+)$")
+            if id then hl.workspace_rule({ workspace = id, default_name = name }) end
+        end
+        f:close()
+    end
+end
+hl.bind(M .. " + F2",          hl.dsp.exec_cmd(SCRIPTS .. "/workspace-name.sh"))   -- name this workspace
 for i = 1, 10 do
     local key = i % 10
     hl.bind(M .. " + " .. key,           hl.dsp.focus({ workspace = i }))

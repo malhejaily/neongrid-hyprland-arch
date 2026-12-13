@@ -28,6 +28,7 @@ SUPER + S             scratchpad (toggle)
 SUPER + SHIFT + S     send window to scratchpad
 SUPER + scroll        cycle workspaces
 SUPER + Tab           back to previous workspace
+SUPER + F2            name this workspace (shown on the bar)
 ALT + Tab             cycle windows (leaves fullscreen)
 ━━━━━━━━━━━━━━━  SYSTEM  ━━━━━━━━━━━━━
 SUPER + L             lock screen

@@ -14,6 +14,12 @@ archived); the entries below list only what applies to Arch Linux.
 
 ---
 
+## [2.9.0] — 2026-12-13
+### Added
+- **Workspace names**: `SUPER + F2` (or right-click the workspace icons) gives the current
+  workspace a name — pick a suggestion or type your own. The name shows next to the workspace's
+  icon on the bar and is remembered across logins; *No name* removes it.
+
 ## [2.8.0] — 2026-12-13
 ### Added
 - **Screen recording**: a camera icon on the bar (or `CTRL + Print`) records a region or the whole
