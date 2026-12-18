@@ -134,3 +134,11 @@ window#waybar.empty #window { background: transparent; border-color: transparent
   animation: blink 0.8s steps(2) infinite;
 }
 @keyframes blink { to { color: #05080f; background: #ff3860; } }
+
+#custom-grid, #language {
+  color: #80f5dc;
+  padding: 0 6px;
+  margin: 5px 2px;
+  border-radius: 8px;
+  background: rgba(13, 36, 48, 0.85);
+}

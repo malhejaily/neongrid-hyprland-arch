@@ -41,7 +41,7 @@ def unsupported():
 
 
 SKIP = unsupported()
-HAS_WIFI_MENU = os.access(OSBIN + "/wifi-menu", os.X_OK)
+HAS_WIFI_MENU = os.access(OSBIN + "/wifi-menu", os.X_OK) or bool(shutil.which("nmtui"))
 K = '<span color="#00e5ff"><b>{}</b></span>'.format            # a key or a thing to click
 H = '<span color="#ff2bd6"><b>{}</b></span>'.format            # a heading inside a page
 
@@ -56,12 +56,163 @@ def pages():
         "This is a keyboard-driven desktop: windows arrange themselves side by side,",
         "and almost everything has a key. This tour takes about two minutes.",
         "",
-        f"{K('SUPER')} is the Windows key. Every shortcut starts with it.",
+        f"{K('SUPER')} is the Windows key. Press SUPER + X for the control center.",
         "",
         f"Use {K('Next')} to continue. Most pages have a {K('Try it')} button that opens the",
         "real thing so you can see it; close what opens and come back here.",
         "",
         f"You can reopen this tour any time with {K('SUPER + F1')}.",
+    ]), None))
+
+    settings = ["python3", "-I", HYPR + "/settings.py"]
+    p.append(("WINDOWS  /  SNAP AND SWITCH", "\n".join([
+        rows(("SUPER + Y", "hover over a zone, then click to snap"),
+             ("SUPER + CTRL + arrows", "place the window on a half screen"),
+             ("SUPER + T", "return a snapped window to tiling"),
+             ("SUPER + grave", "window picker • the backtick key")),
+        "",
+        "Use Tab or arrows to select a window, Enter to focus, Esc to close.",
+        "The picker starts with layout diagrams. Optional previews capture visible",
+        "areas in memory, including overlapping windows. Alt + Tab is unchanged.",
+    ]), None))
+    p.append(("STATUS, RECORDING AND LANGUAGE", "\n".join([
+        rows(("SUPER + SHIFT + I", "show or hide island alerts"),
+             ("SUPER + CTRL + M", "mute or unmute the microphone"),
+             ("SUPER + CTRL + R", "choose a screen region and audio source"),
+             ("CTRL + Print", "open the quick menu or stop a recording")),
+        "",
+        "Volume and brightness keys show a brief status overlay.",
+        "Brightness adjusts the rendered image, not the monitor backlight.",
+        "In Settings, choose العربية or English to switch the interface language.",
+        "اختر العربية من أعلى نافذة الإعدادات لتغيير لغة الواجهة.",
+    ]), ("Recording dashboard", settings + ["recorder"])))
+    p.append(("ARABIC TEXT   /   النص العربي", "\n".join([
+        rows(("CTRL + SHIFT + J", "open a readable copy of the visible Foot text"),
+             ("CTRL + SHIFT + K", "read the selected terminal text")),
+        "",
+        "Open a new terminal after installation. The reader handles both Arabic",
+        "and English in one line. Use Ctrl+C to copy selected text and Esc to close.",
+        "انقر على الطقس لعرض الموقع والتوقعات بالعربية من اليمين إلى اليسار.",
+        "Click Weather for the hourly report. Language follows Settings.",
+    ]), ("Weather", ["python3", "-I", HYPR + "/rtl_view.py", "weather"])))
+    p.append(("COMMAND CENTER", "\n".join([
+        rows(("SUPER + X", "sensors, media, active audio streams and profiles"),
+             ("SUPER + SHIFT + Space", "launch apps, search files or calculate"),
+             ("SUPER + CTRL + G", "browse games and available launch options"),
+             ("SUPER + CTRL + S", "local security records and update status")),
+        "",
+        "In Launcher, type = 12 * 8 for arithmetic or / report to find files.",
+        "Click a result to open its folder. Quick controls opens the original panel.",
+        "Security shows private login details. Keep it closed during screen sharing.",
+    ]), ("Command center", settings + ["center"])))
+    p.append(("APPEARANCE AND PRIVACY", "\n".join([
+        rows(("SUPER + SHIFT + F5", "appearance, bar position and desktop widgets"),
+             ("SUPER + CTRL + W", "preview and apply wallpapers"),
+             ("SUPER + ALT + V", "load local history and star favorites")),
+        "",
+        "Preview lasts 15 seconds. Apply saves the style. Load previous then",
+        "Apply to go back. Software dimming does not change monitor power.",
+        "Expiry is optional. It deletes unstarred items 24 hours after detection.",
+        "Stars do not prevent a manual wipe or eviction by cliphist.",
+        "Changed configuration files are copied locally on a 15-minute check.",
+    ]), ("Appearance", settings + ["style"])))
+    p.append(("SETTINGS AND PERFORMANCE", "\n".join([
+        rows(("SUPER + F12", "manage desktop profiles, sound and media"),
+             ("SUPER + SHIFT + G", "live graphs, Steam and Faugus")),
+        "",
+        "Search Shortcuts by action or key. Health checks for missing tools",
+        "and direct shortcut targets and reports available compositor errors.",
+        "",
+        "Performance and Command collect up to 60 samples while visible.",
+        "Download and upload graphs use independent scales.",
+    ]), ("Settings", settings)))
+    p.append(("SESSION HEALTH", "\n".join([
+        f"Open {K('SUPER + F12')} and choose {H('Health')}.",
+        "",
+        "Check the clipboard and profile watchers after signing in.",
+        "The profile watcher follows changes to the focused game and fullscreen",
+        "state. It periodically rechecks them and can fall back to polling.",
+        "",
+        "Recording requests quiet notifications before capture starts.",
+        "Focus or presentation mode keeps them quiet after recording stops.",
+        "Optional tools are listed separately. Missing tools limit those features.",
+    ]), ("Check session health", settings + ["checks"])))
+
+    p.append(("ROLL BACK A CHANGE", "\n".join([
+        f"Open {K('SUPER + F12')} and choose {H('Recovery')}.",
+        "",
+        "Select the newest phase first. Review the listed files before restoring.",
+        "A later edit blocks restoration. Preserve your edit before continuing.",
+        "The confirmation dialog defaults to Cancel.",
+        "",
+        "Only compatible snapshots stored on this computer appear here.",
+        "Reapply changes in oldest-first order.",
+        "Sign out and back in when you are finished.",
+    ]), ("Review snapshots", settings + ["recovery"])))
+    grid = ["python3", "-I", HYPR + "/grid.py"]
+    p.append(("NEW  /  CONTROL CENTER", "\n".join([
+        rows(("SUPER + X", "open controls, profiles and sound"),
+             ("SUPER + I", "choose a network"),
+             ("SUPER + F7", "select the default audio output"),
+             ("SUPER + F6", "hardware dashboard • 3D anatomy on Linux"),
+             ("SUPER + F8", "edit your saved notes in Nano")),
+        "",
+        "Click the diamond in Waybar to open the same panel.",
+        "AUDIO IN and CAM show detected capture activity when available.",
+        "Press Esc to close the panel.",
+    ]), ("Control center", settings + ["center"])))
+    p.append(("NEW  /  LIGHT AND COLOR", "\n".join([
+        rows(("SUPER + F5", "match your wallpaper or choose a palette"),
+             ("SUPER + F9", "toggle warm screen colors"),
+             ("SUPER + F10", "toggle moving lights over your wallpaper")),
+        "",
+        "The accent follows the bar and notification styles after a fresh login.",
+        "Open a new terminal or launcher with its shortcut to see the new color.",
+        "Ambient lights pause for games, focus, presentations and recordings.",
+        "Turn off the warm filter before color-sensitive work.",
+    ]), ("Choose an accent", grid + ["palette"])))
+    p.append(("NEW  /  REOPEN APPS", "\n".join([
+        f"{K('SUPER + F11')}   Save current apps or review your saved plan.",
+        "",
+        "Save one entry per supported app per workspace, on desks 1 to 10.",
+        "Review the list and reopen a single missing app or all listed entries.",
+        "",
+        "Supported apps include Foot, Chrome, Steam, btop, cmus, Yazi and notes.",
+        "Custom terminal titles may be recognized as a plain terminal.",
+        "The plan contains no browser URLs, document names or shell commands.",
+        "Apps can reuse an existing window. Unsaved work is not recovered.",
+    ]), ("Workspace plan", grid + ["sessions"])))
+    p.append(("NEW  /  GET AROUND", "\n".join([
+        rows(("SUPER + D", "see window layouts and switch desks"),
+             ("SUPER + Z", "magnify the desktop or return to normal"),
+             ("SUPER + SHIFT + P", "pin a floating window across workspaces"),
+             ("SUPER + CTRL + Space", "cycle configured keyboard layouts"),
+             ("SUPER + F5", "choose a desktop accent")),
+        "",
+        "Wallpaper follows your selection in SUPER + W.",
+        "Day / night changes the accent at 06:00 and 18:00 local time.",
+        "Your lock screen shows temperatures and the next available prayer.",
+    ]), ("Workspace overview", grid + ["overview"])))
+    p.append(("NEW  /  FOCUS AND GAMING", "\n".join([
+        rows(("SUPER + F3", "pause notification banners"),
+             ("SUPER + F4", "presentation mode also pauses clipboard history"),
+             ("SUPER + G", "toggle manual gaming mode")),
+        "",
+        "Gaming disables blur and animations and requests quiet notifications.",
+        "Auto gaming follows focused fullscreen Steam games and Gamescope.",
+        "Turn Auto gaming off in the control center to use only the manual key.",
+        "Recording also requests quiet notifications. Close sensitive windows",
+        "before sharing your screen. These modes do not hide window contents.",
+    ]), ("Profile controls", settings + ["center"])))
+    p.append(("NEW  /  PRIVACY", "\n".join([
+        rows(("SUPER + SHIFT + V", "pause or resume clipboard history"),
+             ("SUPER + CTRL + V", "clear history after confirmation"),
+             ("SUPER + SHIFT + E", "confirm before logging out")),
+        "",
+        "PRIVATE means the session watcher skips new copies. Existing entries",
+        "remain available. Clear history does not clear the current clipboard.",
+        "After installing the upgrade, sign out and back in to start the watcher.",
+        "",
     ]), None))
 
     p.append(("THE FIVE KEYS YOU NEED", "\n".join([
@@ -100,7 +251,7 @@ def pages():
         "A green chip appears next to the clock while a timer runs; it turns red and rings",
         "when time is up. Click it to stop the sound.",
         "",
-        f"{H('Weather')}   hover for the forecast, click for the full report.",
+        f"{H('Weather')}   click for a forecast with Arabic text support.",
         "",
         f"{H('Prayer times')}   the mosque icon. Click it once to choose your location; it then",
         "shows the next prayer, its time and the time left. At prayer time it beeps and flashes.",

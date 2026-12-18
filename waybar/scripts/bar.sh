@@ -55,8 +55,8 @@ done
 # rebuilds the modules wrongly — shows a hidden icon, drops another — and leaks scripts.)
 # Hyprland starts the new waybar, so this also works when called from a waybar click.
 restart_waybar() {
-  hyprctl dispatch 'hl.dsp.exec_cmd("pkill -x waybar; i=0; while pgrep -x waybar >/dev/null && [ $i -lt 30 ]; do sleep 0.1; i=$((i+1)); done; waybar")' >/dev/null 2>&1 ||
-    { pkill -x waybar; sleep 0.5; waybar >/dev/null 2>&1 & }
+  hyprctl dispatch 'hl.dsp.exec_cmd("pkill -x waybar; i=0; while pgrep -x waybar >/dev/null && [ $i -lt 30 ]; do sleep 0.1; i=$((i+1)); done; ~/.config/hypr/scripts/styled.sh waybar")' >/dev/null 2>&1 ||
+    { pkill -x waybar; sleep 0.5; ~/.config/hypr/scripts/styled.sh waybar >/dev/null 2>&1 & }
 }
 
 # MODULES lines in the user's saved order; icons not in the order file keep their default spot at the end

@@ -14,6 +14,14 @@ archived); the entries below list only what applies to Arch Linux.
 
 ---
 
+## [3.0.0] — 2026-12-18
+
+- Install the additional packages in the README before upgrading from 2.x.
+- Add desktop controls, appearance settings, workspace tools and an expanded welcome tour.
+- Render a local Linux hardware report in an interactive offline 3D viewer.
+- Add a bidirectional text reader for Foot and improve forecast readability.
+- Refresh tour and status bar previews using sample data.
+
 ## [2.10.0] — 2026-12-13
 ### Added
 - **Welcome tour**: on the first login a ten-page guided tour explains the essential keys,

@@ -21,7 +21,8 @@ thumb() { # thumb FILE -> prints thumbnail path, creating it if needed
 
 apply() { # apply FILE
   [ -f "$1" ] || { notify-send "Wallpaper" "Not found: $1"; exit 1; }
-  magick "$1[0]" -resize '3840x2160^' "$CUR.tmp.png" && mv "$CUR.tmp.png" "$CUR"
+  magick "$1[0]" -resize '3840x2160^' "$CUR.tmp.png" && mv "$CUR.tmp.png" "$CUR" || { notify-send "Wallpaper" "Image conversion failed"; exit 1; }
+  [ "$(cat "${XDG_STATE_HOME:-$HOME/.local/state}/neongrid/palette" 2>/dev/null)" != Wallpaper ] || python3 -I ~/.config/hypr/scripts/grid.py theme
   basename "$1" > "$STATE"
   pkill -x hyprpaper; sleep 0.3
   hyprpaper >/dev/null 2>&1 &

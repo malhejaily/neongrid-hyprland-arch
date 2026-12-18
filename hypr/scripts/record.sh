@@ -16,7 +16,8 @@ DIR="${XDG_VIDEOS_DIR:-$HOME/Videos}/Recordings"
 PID=""; SINCE=""; FILE=""
 [ -s "$RUN" ] && IFS='|' read -r PID SINCE FILE < "$RUN"
 recording() { [ -n "$PID" ] && [ "$(command ps -o comm= -p "$PID" 2>/dev/null)" = wf-recorder ]; }
-audio() { a=$(cat "$PREF" 2>/dev/null); case "$a" in system|mic) echo "$a" ;; *) echo none ;; esac; }
+profile() { python3 -I "$HOME/.config/hypr/scripts/grid.py" "record-$1"; }
+audio() { a=$(cat "$PREF" 2>/dev/null); case "$a" in system|mic|device:*) echo "$a" ;; *) echo none ;; esac; }
 say() { command -v notify-send >/dev/null && notify-send -a "Screen recording" "$@"; }
 
 case "$1" in
@@ -44,20 +45,30 @@ case "$1" in
       system) SINK=$(pactl get-default-sink 2>/dev/null)
               [ -n "$SINK" ] && set -- "$@" "--audio=$SINK.monitor" ;;
       mic)    set -- "$@" --audio ;;
+      device:*) source_name=$(audio); source_name=${source_name#device:}
+                if ! pactl list short sources | cut -f2 | grep -Fxq -- "$source_name"; then
+                  say "Recording cancelled" "Selected audio source is unavailable"; exit 1
+                fi
+                set -- "$@" "--audio=$source_name" ;;
     esac
-    sleep 0.3                                   # let the menu / selection overlay disappear first
+    profile start
+    sleep 0.45                                   # let the menu / selection overlay disappear first
     nohup wf-recorder -y -x yuv420p "$@" -f "$F" > "$LOG" 2>&1 &
-    echo "$!|$(date +%s)|$F" > "$RUN"
+    recorder=$!
+    echo "$recorder|$(date +%s)|$F" > "$RUN"
+    profile live
     sleep 1
-    [ "$(command ps -o comm= -p "$!" 2>/dev/null)" = wf-recorder ] ||
-      { rm -f "$RUN"; say -u critical "Recording failed" "$(tail -n 2 "$LOG")"; exit 1; }
+    [ "$(command ps -o comm= -p "$recorder" 2>/dev/null)" = wf-recorder ] ||
+      { rm -f "$RUN"; profile end; say -u critical "Recording failed" "$(tail -n 2 "$LOG")"; exit 1; }
     ;;
 
   stop)
-    recording || { rm -f "$RUN"; exit 0; }
+    recording || { rm -f "$RUN"; profile end; exit 0; }
     kill -INT "$PID"                            # wf-recorder finishes the file on SIGINT
     i=0; while kill -0 "$PID" 2>/dev/null && [ $i -lt 50 ]; do sleep 0.1; i=$((i + 1)); done
+    if recording; then exit 1; fi
     rm -f "$RUN"
+    profile end
     if [ -s "$FILE" ]; then
       command -v wl-copy >/dev/null && printf '%s' "$FILE" | wl-copy
       say "Recording saved" "$(basename "$FILE")  ($(command du -h "$FILE" | cut -f1))\nPath copied to the clipboard"
@@ -69,6 +80,7 @@ case "$1" in
     pkill -x wofi && exit 0                     # a menu is already open: this click closes it
     case "$(audio)" in
       system) SND="󰕾  Sound: system audio  (click to change)"; NEXT=mic ;;
+      device:*) SND="Selected device (click to change)"; NEXT=none ;;
       mic)    SND="󰍬  Sound: microphone  (click to change)";   NEXT=none ;;
       *)      SND="󰖁  Sound: none  (click to change)";         NEXT=system ;;
     esac

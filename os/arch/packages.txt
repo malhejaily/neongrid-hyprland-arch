@@ -10,3 +10,4 @@ network-manager-applet blueman udiskie
 ttf-jetbrains-mono-nerd otf-font-awesome papirus-icon-theme
 # AUR: wlogout ttf-orbitron bibata-cursor-theme ncpamixer tty-clock cbonsai
 xorg-xwayland
+gtk3 gtk-layer-shell python-cairo pciutils xdg-utils noto-fonts nano

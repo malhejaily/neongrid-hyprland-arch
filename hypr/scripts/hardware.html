@@ -1,0 +1,229 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>NEON//GRID • Hardware anatomy</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1117;color:#eef4fa;font:14px system-ui;--a:#71f1d0;--b:#26333d}header,footer,.bar,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{padding:18px 3%;border-bottom:1px solid var(--b)}strong{font-size:21px;letter-spacing:-1px}small,b,footer{font:12px monospace;color:#9aaebd}b{color:var(--a);letter-spacing:1.5px}header small{margin-left:auto}main{display:grid;grid-template-columns:215px 1fr 285px;min-height:calc(100dvh - 69px)}aside{padding:26px 18px;border-right:1px solid var(--b)}aside:last-child{border:0;border-left:1px solid var(--b)}button{background:#141f29;border:1px solid var(--b);border-radius:8px;color:#c9d8e2;padding:10px 12px;cursor:pointer;font:inherit}button:hover,button.on{color:var(--a);background:#13302e;border-color:#327d70}#list button{width:100%;text-align:left;margin:2px 0;background-color:transparent;border-color:transparent}#list button.on{background:#15312f}#list{margin:16px 0}section{display:flex;flex-direction:column;min-width:0;background:radial-gradient(ellipse at 48% 40%,#506076,#242e3e 55%,#11171f 95%)}.bar,footer,nav{justify-content:center;padding:14px}#stage{position:relative;flex:1;min-height:440px}canvas{position:absolute;width:100%;height:100%;touch-action:none;filter:drop-shadow(0px 26px 19px #0009);cursor:grab}canvas:active{filter:drop-shadow(0px 26px 19px #0009);cursor:grabbing}h1{font-size:25px;line-height:1.2;letter-spacing:-.9px}p{color:#9aaebd;line-height:1.6;font-size:13px}article{padding:12px 0;border-top:1px solid var(--b);line-height:1.5}article small{display:block;margin-bottom:3px}input{accent-color:var(--a);width:105px}#inspect{background:var(--a);color:#09261f;width:100%;font-weight:bold;margin:12px 0}footer{text-align:center}
+@media(max-width:1000px){main{grid-template-columns:1fr 260px}aside:first-child{grid-column:1/-1;padding:4px 12px;min-width:0}#list{display:flex;overflow:auto;margin:4px}#list button{white-space:nowrap;width:auto}aside:first-child>b,aside:first-child p{display:none}}@media(max-width:680px){main{display:block}#stage{height:52vh;min-height:320px}header small{display:none}button{font-size:12px;padding:9px}aside:last-child{padding:16px}nav,.bar{padding:8px}}
+</style>
+<header><b>SYSTEM ATLAS</b><strong>NEON//GRID</strong><small id=status></small></header>
+<main><aside><b>COMPONENTS</b><div id=list></div><p>Choose a part to locate it. Inspect it separately to see every side.</p></aside>
+<section><div class=bar><button id=whole>Assembly</button><button id=split>Exploded</button><button id=tags>Labels</button><button id=spin>Auto rotate</button></div><div id=stage><canvas id=view aria-label="Rotatable computer anatomy"></canvas></div>
+<nav><button id=flip>Flip ↕</button><button id=back>Rear ↔</button><button id=topView>Top</button><input aria-label="Zoom" id=zoom type=range min=40 max=300 value=100><button id=reset>Reset</button></nav><footer>Drag to orbit · Scroll or pinch to zoom · Double-click to isolate</footer></section>
+<aside><b id=kind></b><h1 id=title></h1><div id=info></div><button id=inspect></button><p id=note></p><p>Offline snapshot · Shapes, placement, fan counts and dimensions are illustrative. No live telemetry.</p></aside></main>
+<script>
+const $=id=>document.getElementById(id),local=/*LOCAL_DATA*/null;
+$('status').textContent=local?'Local inventory · illustrative desktop geometry':'Demo · run python3 -I hypr/scripts/hardware.py on Linux for local specs';
+const data=['Overview','Chassis','Motherboard','Processor','Memory','Graphics','Storage','Network','Cooling','Power supply','Display'].map((name,i)=>{
+ const rows=local?.[i]||[];
+ return [name,rows[0]?.[1]|| (local?'Unknown':'Demo'),rows.length?rows.flat().join('|'):'Model|Illustrative only',rows.length?'Reported by Linux when this page was generated.':'This shape does not confirm a component is installed.']
+});
+const canvas=$('view'),ctx=canvas.getContext('2d'),parts=data.map(()=>[]),mint=0x57edcb,steel=0x939aa4,dark=0x292c33,black=0x13151a,gold=0xffb458,blue=0x6488ff;
+let id=1;
+function face(c,...p){parts[id].push([c,p])}
+function box(x,y,z,w,h,d,c){
+let v=Array.from({length:8},(_,i)=>[x+(i&1?w:-w)/2,y+(i&2?h:-h)/2,z+(i&4?d:-d)/2]);
+for(let f of [[0,2,3,1],[4,5,7,6],[0,4,6,2],[1,3,7,5],[0,1,5,4],[2,6,7,3]])face(c,...f.map(k=>v[k]))}
+const graphite=0x30343c,alloy=0x838995,ink=0x090a10,silverMetal=0xc1c9d3,led=0x7beaff,pi=Math.PI,marks=[]
+function printAt(x,y,z,w,h,str,c='#edf4ff',axis=0){
+const tile=document.createElement('canvas');tile.width=512;tile.height=96
+if(tile.getContext){let t=tile.getContext('2d');t.fillStyle=c;t.font='900 87px Arial,sans-serif';t.textBaseline='middle';t.scale(500/t.measureText(str).width,1);t.fillText(str,0,50)}
+marks.push([id,tile,[x,y,z],axis?[0,0,w]:[w,0,0],[0,h,0]])}
+function disk(x,y,z,r,c,axis=0,n=18){
+let f=a=>axis?[x,y+r*Math.cos(a),z+r*Math.sin(a)]:[x+r*Math.cos(a),y+r*Math.sin(a),z]
+for(let j=0;j<n;j++)face(c,[x,y,z],f(j*2*pi/n),f((j+1)*2*pi/n))}
+function bolt(x,y,z,r=1.45){disk(x,y,z,r,ink,0,10);disk(x,y,z+.07,r*.76,alloy,0,8);for(let [a,b] of [[1,.2],[.2,1]])face(ink,[x-r*a/2,y-r*b/2,z+.15],[x+r*a/2,y-r*b/2,z+.15],[x+r*a/2,y+r*b/2,z+.15],[x-r*a/2,y+r*b/2,z+.15])}
+function fan(x,y,z,r,axis=0){
+function pt(a,s,t){let u=r*Math.cos(a)*s,v=r*Math.sin(a)*s;return axis==1?[x+t,y+v,z+u]:axis==2?[x+u,y+t,z+v]:[x+u,y+v,z+t]}
+let rgb=id===1||id===8
+for(let i=0;i<64;i++){let a=i*pi/32,b=a+pi/32
+let glow=(Math.floor(120+70*Math.sin(a+y))<<16)+(Math.floor(196+57*Math.cos(a+y))<<8)+255
+for(let [s,l,t,c] of [[1,0,0,ink],[1,.98,.2,alloy],[.98,.925,.3,graphite],[.925,.852,.5,rgb?glow:ink],[.28,0,3,ink],[.25,.23,3.1,rgb?glow:alloy],[.23,0,3.2,graphite],[.08,0,3.3,steel]])face(c,pt(a,s,t),pt(b,s,t),pt(b,l,t),pt(a,l,t))}
+for(let i=0;i<9;i++){let a=i*2*pi/9
+function blade(s,t){return pt(a+s*s*.56+t*(.54-.17*s),.21+.64*s,1.3+1.45*t-.5*s*s)}
+for(let j=0;j<6;j++){let a=j/6,b=a+1/6
+face(id===1?0x829fca:rgb?0x566477:0x778395,blade(a,0),blade(b,0),blade(b,1),blade(a,1))
+face(rgb?0x9bacc4:alloy,blade(a,.95),blade(b,.95),blade(b,1),blade(a,1))}}}
+function cable(path,r,c){
+let prev
+for(let j=0;j<=20;j++){let t=j/20,u=1-t,[x,y,z]=path[0].map((_,k)=>u*u*u*path[0][k]+3*u*u*t*path[1][k]+3*u*t*t*path[2][k]+t*t*t*path[3][k])
+let ring=Array.from({length:8},(_,i)=>[x+Math.cos(i*pi/4)*r,y+Math.sin(i*pi/4)*r*.45,z+Math.sin(i*pi/4)*r])
+if(prev)for(let i=0;i<8;i++){let k=(i+1)%8;face(c,prev[i],prev[k],ring[k],ring[i])}prev=ring}}
+box(0,0,-46,194,214,5,graphite)
+for(let y of [-106,106]){box(0,y,0,196,5,98,graphite);box(0,y,49,196,1,1,alloy)}
+for(let x of [-95,95]){box(x,0,46,5,213,6,graphite);box(x+1,0,49,1,210,.5,steel)
+for(let y of [-101,101])bolt(x,y,49.5,2.2)
+for(let z of [-32,32]){box(.84*x,111,z,23,6,18,graphite);box(.84*x,115,z,19,3,15,ink)}}
+box(89,0,0,6,208,88,ink)
+for(let y of [-65,0,65]){fan(92.5,y,0,31,1);for(let v of [-27,27])for(let z of [-28,28])disk(94,y+v,z,1.4,alloy,1,8)}
+for(let z of [-41,41])box(96,0,z,6,210,7,graphite)
+for(let i=-12;i<=12;i++)box(96.4,0,i*3,.22,208,.36,0x15171d)
+for(let i=-23;i<=23;i++)box(3*i,-108.6,0,1.9,.3,68,ink)
+for(let i=0;i<3;i++)box(83,-109,-20+i*11,4,1,8,ink)
+box(83,-109,25,7,1,7,led)
+box(-94,-40,-2,3,122,88,graphite)
+for(let j=0;j<22;j++)box(-96,-90+j*3,10,2,1.6,46,ink)
+for(let j=0;j<6;j++)box(-95,24+j*6,1,3,4,78,graphite)
+box(-94,81,0,3,42,84,ink)
+for(let j=0;j<15;j++)box(-96,81,-31+j*3,1,33,1.1,graphite)
+box(-1,58,0,182,3,90,graphite)
+for(let i=0;i<34;i++)box(3+i*2.35,81,39,1.3,39,2,graphite)
+box(42,81,36,86,41,3,ink)
+for(let i=0;i<8;i++)cable([[49,-56+i*1.7,-32],[87,-67+i*2,32],[76,27,-14],[68+i*1.5,59,-22]],1.15,i%3?graphite:alloy)
+for(let i=0;i<8;i++)cable([[5+i*1.65,10,43],[8+i*1.7,4,64],[14+i*1.7,46,54],[18+i*1.7,59,25]],.86,i%4===0?alloy:graphite)
+id=2;box(-19,-20,-41,143,150,4,0x212731)
+for(let i=0;i<26;i++)box(-83+i*5,-20,-38.8,.45,137,.35,0x42484f)
+for(let i=0;i<9;i++){box(-83,-81+i*10,-31,14,8,15,steel);box(-90.5,-81+i*10,-31,2,5,10,black)}
+for(let i=0;i<13;i++)box(-65+i*5,-83,-34,4,13,10,dark)
+for(let i=0;i<4;i++)box(16+i*8,-53,-36,5,72,6,black)
+for(let i=0;i<3;i++)box(-31,5+i*18,-36,77,5,6,steel)
+box(29,31,-34,29,32,10,dark)
+for(let i=0;i<7;i++)box(17+i*4,31,-28,2,29,2,steel)
+for(let i=0;i<12;i++)box(-68+i*9,50,-36,6,5,5,gold)
+id=3;box(-32,-50,-34,44,44,8,black);box(-32,-50,-29,39,39,3,0x218e82);box(-32,-50,-26,33,33,4,0xd6e5ed)
+for(let i=0;i<16;i++)for(let j=0;j<16;j++)box(-50+i*2.4,-68+j*2.4,-38.3,1.4,1.4,.7,gold)
+
+id=4;for(let x of [24,40]){box(x,-53,-22,4,70,29,dark);box(x,-53,-7,5,70,3,mint);for(let j=0;j<8;j++)box(x+2,-81+j*8,-23,2,6,14,black);box(x,-53,-37,2,68,3,gold)}
+id=5;box(-14,21,3,152,33,76,black);box(-14,21,42,149,29,4,dark)
+for(let x of [-62,-14,34])fan(x,38,4,23.7,2)
+for(let i=0;i<32;i++)box(-83+i*4.4,28,44,2,9,1,steel)
+box(-14,13,45,134,2,1,0xff6958);box(-90,21,4,2,39,81,steel)
+for(let i=0;i<4;i++)box(-92,19,-22+i*17,2,6,13,black)
+id=6;box(-32,-8,-34,65,16,2,black);for(let i=0;i<3;i++)box(-52+i*18,-8,-32,15,13,3,dark)
+box(-35,-8,-30,42,8,1,steel);box(-17,-8,-29,6,8,1,0xfd5544)
+for(let j=0;j<10;j++)box(1,-14+j*1.35,-34,4,.9,2,gold)
+id=7;box(-64,31,-29,17,23,2,0x288479);box(-64,30,-27,15,16,3,steel);for(let x of [-69,-59])box(x,21,-26,3,3,3,gold)
+id=8;for(let i=0;i<15;i++)box(-32,-50,-19+3*i,53,54,1.7,steel)
+box(-32,-50,26,55,55,5,dark);fan(-32,-50,29,26)
+id=9;box(-45,81,0,87,41,77,black);fan(-45,81,39,19)
+for(let j=0;j<8;j++)box(-78+j*2.5,81,39,1,30,1,steel)
+box(-12,81,39,13,8,2,mint)
+id=10;box(0,0,0,210,121,9,black);box(0,0,5,204,114,2,0x214967);box(0,49,-12,14,94,15,steel);box(0,96,-5,92,5,49,dark)
+id=2
+for(let x of [-86,-12,47])for(let y of [-91,-12,51])bolt(x,y,-38,1.8)
+for(let i=0;i<23;i++){let x=-68+i*4.6;disk(x,-74,-34,1.8,alloy,0,10);disk(x,-74,-33.8,1.35,silverMetal,0,8)}
+for(let i=0;i<8;i++){box(-70,-64+i*5,-34,6,4,8,graphite);box(-60,-64+i*5,-35,4,3,5,black)}
+box(-45,-85,-30,52,11,7,graphite)
+printAt(-64,-88,-26.3,34,6,'I/O')
+box(-80,-58,-20,17,68,10,graphite)
+for(let i=0;i<8;i++)box(-80,-87+i*2,-14,15,.8,2,alloy)
+for(let i=0;i<52;i++){let x=-77+(i*17)%120,y=9+Math.floor(i/13)*10;box(x,y,-37,2,1,1,steel)}
+for(let i=0;i<4;i++)for(let y of [-90,-16])box(16+i*8,y,-34,5,4,9,steel)
+for(let i=0;i<12;i++)box(49,-56+i*2,-34,5,1.8,8,graphite)
+printAt(-57,21,-32,35,4,'BOARD')
+id=3
+printAt(-43,-60,-23.9,9,3,'CPU','#282933');printAt(-45,-55,-23.9,26,8,'CORE','#393b40');printAt(-43,-44,-23.9,21,3,'CPU','#4a4c53')
+for(let x of [-49,-15])for(let y of [-61,-50,-39])box(x,y,-25,3,5,3,silverMetal)
+id=4
+for(let x of [24,40]){for(let y of [-87,-19])box(x,y,-18,6,5,18,alloy)
+for(let j=0;j<14;j++)box(x+2.8,-79+j*4,-15,1,1.5,9,steel)}
+id=5
+for(let z of [-27,34]){box(-14,39,z,147,2,6,graphite);box(-14,40,z,145,1,1,alloy)}
+for(let x of [-38,10])for(let j of [-1,1]){face(steel,[x-12,40,4+j*28],[x+12,40,4+j*28],[x,40,4+j*5])}
+for(let i=0;i<48;i++)box(-84+i*3,4,3,1,1,68,graphite)
+for(let x of [-82,-34,15,54])for(let y of [9,33])bolt(x,y,45,1.35)
+box(-58,15,45,55,15,2,graphite);printAt(-80,10,46.2,42,9,'GPU')
+box(12,11,45,19,9,3,ink)
+for(let j=0;j<8;j++)box(5+j*2,10,47,1.4,5,1,graphite)
+printAt(29,10,45,21,7,'DISPLAY')
+for(let i=0;i<4;i++)box(61,21,-24+i*16,2,23,11,graphite)
+id=6
+printAt(-54,-11,-29.4,21,4,'STORAGE');printAt(-30,-11,-29.3,9,4,'SSD');printAt(-19,-10,-28.4,4,3,'M.2')
+id=7;printAt(-70,27,-25.3,11,3,'NET','#333743');printAt(-70,32,-25.3,11,2,'NETWORK','#333743')
+id=8;for(let x of [-56,-8])for(let y of [-74,-26])bolt(x,y,29.5)
+for(let j=0;j<5;j++)box(-53+j*10,-77,1,4,2,42,0xb27746)
+id=9;for(let x of [-85,-5])for(let y of [64,98])bolt(x,y,39)
+for(let i=0;i<9;i++)box(-45,65+4*i,43,Math.sqrt(400-(16-4*i)**2)*2,.8,.75,steel)
+id=10
+for(let j=0;j<90;j++){let t=j/90;face((Math.floor(18+28*t)<<16)+(Math.floor(38+132*t)<<8)+Math.floor(80+116*t),[-102,-57+114*t,6.1],[102,-57+114*t,6.1],[102,-55.7+114*t,6.1],[-102,-55.7+114*t,6.1])}
+for(let j=0;j<5;j++)for(let i=0;i<80;i++){let f=x=>9+j*9+15*Math.sin(x*.036+j*.6)+5*Math.sin(x*.07),x=i*2.55-102;face([0x39608c,0x24436b,0x1b304f,0x132740,0x0b1b30][j],[x,f(x),6.2+j*.1],[x+2.55,f(x+2.55),6.2+j*.1],[x+2.55,57,6.2+j*.1],[x,57,6.2+j*.1])}
+printAt(-5,57.5,5,10,2.5,'DISPLAY')
+const offset=[[],[-158,-44,-90],[89,-70,0],[201,12,32],[184,-92,48],[112,106,97],[172,62,76],[42,36,94],[-65,72,116],[-24,81,98],[0,0,0]]
+let yaw=.63,pitch=.23,sel=0,solo=false,explode=false,labels=false,spin=false,zoom=1,W,H,img,depth,hit,buttons=[],dirty=true,ratio;
+function resize(){let r=canvas.getBoundingClientRect();ratio=Math.min(Math.max(1.45,devicePixelRatio),1.8,1350/Math.max(r.width,r.height));W=canvas.width=Math.max(1,Math.round(r.width*ratio));H=canvas.height=Math.max(1,Math.round(r.height*ratio));img=ctx.createImageData(W,H);depth=new Float32Array(W*H);hit=new Uint8Array(W*H);dirty=true}
+new ResizeObserver(resize).observe(canvas);resize()
+function triangle(a,b,c,r,g,bl,k){
+let X=b[0]-a[0],Y=b[1]-a[1],U=c[0]-a[0],V=c[1]-a[1],D=X*V-Y*U;if(Math.abs(D)<.001)return
+let x0=Math.max(0,Math.floor(Math.min(a[0],b[0],c[0]))),x1=Math.min(W-1,Math.ceil(Math.max(a[0],b[0],c[0]))),y0=Math.max(0,Math.floor(Math.min(a[1],b[1],c[1]))),y1=Math.min(H-1,Math.ceil(Math.max(a[1],b[1],c[1])))
+let p=img.data,du=V/D,dv=-Y/D
+for(let y=y0;y<=y1;y++){
+let u=(x0-a[0])*du-(y-a[1])*U/D,v=(x0-a[0])*dv+(y-a[1])*X/D
+for(let x=x0;x<=x1;x++,u+=du,v+=dv){
+if(u<-.00001||v<-.00001||u+v>1.00001)continue
+let z=a[2]+u*(b[2]-a[2])+v*(c[2]-a[2]),i=y*W+x;if(z<depth[i])continue
+depth[i]=z;hit[i]=k;let j=i*4;p[j]=r;p[j+1]=g;p[j+2]=bl;p[j+3]=255
+}}}
+function draw(){
+dirty=false;depth.fill(-Infinity);hit.fill(0);img.data.fill(0);buttons=[]
+let cs=Math.cos(yaw),sn=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),centers=[],size=explode?535:278,origin=[0,0,0]
+if(solo){let points=parts[sel].flatMap(f=>f[1]);size=0;origin=origin.map((_,i)=>{let a=points.map(p=>p[i]),l=a.reduce((x,y)=>Math.min(x,y)),h=a.reduce((x,y)=>Math.max(x,y));size=Math.max(size,(h-l)*1.5);return (l+h)/2})}
+let scale=Math.min(W,H)/size*zoom
+for(let k=1;k<parts.length;k++){
+if(solo?k!==sel:k===10)continue
+let [dx,dy,dz]=explode&&!solo?offset[k]:[0,0,0],sx=0,sy=0,n=0
+function project([x,y,z]){x+=dx-origin[0];y+=dy-origin[1];z+=dz-origin[2];let d=z*cs+x*sn;let a=W/2+scale*(x*cs-z*sn),b=H/2+scale*(y*cp+d*sp);sx+=a;sy+=b;n++;return [a,b,d*cp-y*sp]}
+for(let [color,verts] of parts[k]){
+let q=verts.map(project),[a,b,c]=q
+let x=b[0]-a[0],y=b[1]-a[1],u=c[0]-a[0],v=c[1]-a[1],z=(b[2]-a[2])*scale,w=(c[2]-a[2])*scale
+let nx=y*w-z*v,ny=z*u-x*w,nz=x*v-y*u
+let len=Math.hypot(nx,ny,nz)||1,sign=nz<0?-1:1
+nx*=sign/len;ny*=sign/len;nz*=sign/len
+let key=Math.max(0,-.46*nx-.71*ny+.53*nz),edge=Math.max(0,.84*nx-.46*ny+.2*nz)
+let light=.48+.92*key+.39*edge,shine=24*Math.pow(Math.max(0,-.25*nx-.4*ny+.881*nz),14)+10*(1-nz)**3
+if((color&255)===255||color===mint){light=1.2;shine=5}
+if(sel&&!solo)light*=k===sel?1.2:.59
+for(let t=2;t<q.length;t++)triangle(a,q[t-1],q[t],(color>>16)*light+shine,((color>>8)&255)*light+shine,(color&255)*light+shine+edge*10,k)
+}centers[k]=[sx/n,sy/n]}
+let pixels=img.data
+let radius=Math.max(2,Math.round(scale*3)),taps=[-2,2,-W*2,W*2,radius,-radius,-radius*W,radius*W,2*radius*(W+1),2*radius*(1-W),-2*radius*(W+1),2*radius*(W-1)]
+for(let i=0;i<hit.length;i++){
+if(!hit[i])continue
+let shade=0,glow=0,at=i*4
+for(let j=0;j<taps.length;j++){let h=i+taps[j],gap=depth[h]-depth[i];if(gap>.35&&gap<65)shade+=1/(1+gap*.043)
+if(pixels[4*h+2]>236&&pixels[4*h+1]>145&&pixels[4*h]<205)glow++}
+let grain=((i*16381^i*6577>>>5)&7)-3.5
+let gain=1-.056*shade+.09*(.5-i/hit.length)
+for(let j=0;j<3;j++)pixels[at+j]=pixels[at+j]*gain+grain+glow*[.7,3,5][j]}
+ctx.putImageData(img,0,0)
+for(let [k,tile,p,u,v] of marks){
+if(solo?k!==sel:k===10)continue
+if(cs*cp<0)continue
+let shift=explode&&!solo?offset[k]:[0,0,0]
+function pos(r){let [x,y,z]=p.map((n,j)=>n+r[j]+shift[j]-origin[j]),d=z*cs+x*sn;return [W/2+scale*(x*cs-z*sn),H/2+scale*(y*cp+d*sp),d*cp-y*sp]}
+let a=pos([0,0,0]),b=pos(u),c=pos(v),m=pos(u.map((n,i)=>(n+v[i])/2)),idx=Math.round(m[1])*W+Math.round(m[0])
+if(hit[idx]!==k||depth[idx]>m[2]+.9)continue
+ctx.save();ctx.setTransform((b[0]-a[0])/512,(b[1]-a[1])/512,(c[0]-a[0])/96,(c[1]-a[1])/96,a[0],a[1]);ctx.drawImage(tile,0,0);ctx.restore()}
+if(solo||!labels)return
+ctx.save();ctx.scale(ratio,ratio);let width=W/ratio,height=H/ratio
+for(let [side,ids] of [[0,[8,3,6,5,9]],[1,[4,2,7,1]]]){
+ids=ids.filter(i=>explode||i!==3||sel===3).sort((a,b)=>centers[a][1]-centers[b][1])
+ids.forEach((k,i)=>{let [a,b]=centers[k].map(v=>v/ratio),y=height*(i+.7)/(ids.length+.4),txt=data[k][0];ctx.font='12px monospace';let w=ctx.measureText(txt).width+16,x=side?width-w-7:7
+ctx.strokeStyle=k===sel?'#75ffdc':'#83b9ca99';ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(side?x:x+w,y);ctx.stroke();ctx.fillStyle='#71f1d0';ctx.beginPath();ctx.arc(a,b,3,0,7);ctx.fill();ctx.fillStyle=k===sel?'#19584c':'#0a141eee';ctx.fillRect(x,y-12,w,24);ctx.strokeRect(x,y-12,w,24);ctx.fillStyle='#dcfff7';ctx.fillText(txt,x+8,y+4);buttons.push([x,y,w,k])})}
+ctx.restore()}
+function refresh(){$('tags').hidden=solo;let [name,title,rows,note]=data[sel];$('title').textContent=title;$('note').textContent=note;$('kind').textContent=sel?String(sel).padStart(2,'0')+' / '+name.toUpperCase():'SYSTEM PROFILE'
+let a=rows.split('|').map(s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'));$('info').innerHTML='';for(let i=0;i<a.length;i+=2)$('info').innerHTML+='<article><small>'+a[i]+'</small>'+a[i+1]+'</article>'
+$('inspect').textContent=solo?'Return to assembly':sel?'Inspect '+name.toLowerCase()+' ↗':'Explore layers ↗'
+for(let [el,state] of [['whole',!solo&&!explode],['split',explode&&!solo],['tags',labels],['spin',spin]])$(el).classList.toggle('on',state)
+Array.from($('list').children).forEach((b,i)=>b.classList.toggle('on',i===sel));$('zoom').value=zoom*100;dirty=true}
+function home(){yaw=.63;pitch=.23;zoom=1;spin=false}
+function choose(k,alone=false){sel=k;solo=!!k&&(alone||k===10);if(solo||!sel)home();if(solo){yaw=-.38;pitch=k===5?-.86:.18}if((k===3||k===7)&&!solo)explode=true;refresh()}
+data.forEach(([s],i)=>{let b=document.createElement('button');b.textContent=String(i).padStart(2,'0')+'  '+s;b.onclick=()=>choose(i,solo&&i>0);$('list').append(b)})
+$('inspect').onclick=()=>{if(!sel){explode=!explode;home();refresh()}else if(solo){explode=false;choose(0)}else choose(sel,true)}
+$('reset').onclick=$('whole').onclick=()=>{explode=false;choose(0)}
+$('split').onclick=()=>{explode=true;choose(0)}
+$('flip').onclick=()=>{pitch+=Math.PI;dirty=true}
+$('back').onclick=()=>{yaw+=Math.PI;dirty=true}
+$('topView').onclick=()=>{yaw=0;pitch=Math.PI/2;dirty=true}
+$('spin').onclick=()=>{spin=!spin;refresh()}
+$('tags').onclick=()=>{labels=!labels;if(solo){solo=false;if(sel===10)sel=0;home();labels=true}refresh()}
+function magnify(f){zoom=Math.min(3,Math.max(.4,f));$('zoom').value=100*zoom;dirty=true}
+$('zoom').oninput=e=>magnify(e.target.value/100)
+canvas.onwheel=e=>{e.preventDefault();magnify(zoom*Math.exp(-e.deltaY*.0015))}
+function pick(e){let {left,top}=canvas.getBoundingClientRect(),x=e.clientX-left,y=e.clientY-top;return buttons.find(([a,b,w])=>x>=a&&x<=a+w&&Math.abs(b-y)<14)?.[3]||hit[Math.floor(y*ratio)*W+Math.floor(x*ratio)]||0}
+let pointers=new Map(),moved=0
+function distance(){let [a,b]=pointers.values();return Math.hypot(a[0]-b[0],a[1]-b[1])}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);moved=pointers.size>1?10:0;spin=false;refresh()}
+canvas.onpointermove=e=>{let a=pointers.get(e.pointerId);if(!a)return;let dx=e.clientX-a[0],dy=e.clientY-a[1],d=pointers.size>1?distance():0;pointers.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);if(d)magnify(zoom*distance()/d);else{yaw-=dx*.011;pitch+=dy*.011;dirty=true}}
+canvas.onpointerup=e=>{pointers.delete(e.pointerId);if(moved<5&&!solo){let k=pick(e);if(k)choose(k)}}
+canvas.onpointercancel=e=>pointers.delete(e.pointerId)
+canvas.ondblclick=e=>{let k=pick(e);if(sel||k)choose(sel||k,true)}
+window.onkeydown=e=>{if(e.key==='Escape')$('whole').click()}
+refresh();let last=0;function frame(t){if(spin){yaw+=Math.min(60,t-last)*.00045;dirty=true}last=t;if(dirty)draw();requestAnimationFrame(frame)}requestAnimationFrame(frame)
+</script></html>

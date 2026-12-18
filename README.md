@@ -8,7 +8,9 @@ a full status bar, and a set of terminal apps for everyday use. One installer se
 [![license](https://img.shields.io/badge/license-GPL--3.0-00e5ff)](LICENSE)
 ![Arch Linux](https://img.shields.io/badge/Arch%20Linux-supported-1793d1)
 
-![NEON//GRID desktop with the Arrange bar icons window open](docs/screenshot.jpg)
+![Control Center shortcuts in the welcome tour](docs/screenshot.jpg)
+
+*Preview of the Super + F1 tour, rendered from its shortcut list. The bar previews below use sample values.*
 
 > 🐡 **On FreeBSD?** Use the FreeBSD edition:
 > [neongrid-hyprland-freebsd](https://github.com/malhejaily/neongrid-hyprland-freebsd).
@@ -19,6 +21,8 @@ a full status bar, and a set of terminal apps for everyday use. One installer se
 ---
 
 ## Contents
+- [Desktop controls](#desktop-controls)
+- [Hardware anatomy](#hardware-anatomy)
 - [What you get](#what-you-get)
 - [Requirements](#requirements)
 - [Install (step by step)](#install-step-by-step)
@@ -33,6 +37,63 @@ a full status bar, and a set of terminal apps for everyday use. One installer se
 - [License](#license)
 
 ---
+
+## Desktop controls
+
+Press **Super + F1** for the guided tour. Use **Super + X** to change audio output,
+switch profiles or open settings. **Super + /** lists the full keyboard map.
+
+| Shortcut | Action |
+| --- | --- |
+| Super + D | Find a workspace |
+| Super + Shift + Space | Launch an app, find a file or calculate a result |
+| Super + F3 / F4 | Toggle focus or presentation mode |
+| Super + Shift + F5 | Adjust the desktop appearance |
+| Super + F6 | Open the hardware dashboard |
+| Super + F12 | Open settings, health checks and local recovery |
+| Super + Ctrl + S | Review security indicators |
+| Super + Shift + V | Pause or resume clipboard history |
+| Super + Ctrl + Space | Cycle configured keyboard layouts |
+
+In Foot, use **Ctrl + Shift + J** for visible text or **Ctrl + Shift + K** for a selection.
+The reader handles mixed Arabic and English. Click the weather icon for a forecast
+with right-to-left text support. Change the settings interface language separately in **Super + F12**.
+
+Recovery lists compatible local snapshots when available. Keep a backup of your
+configuration before upgrading. Service indicators alone cannot verify firewall rules.
+
+## Hardware anatomy
+
+Choose **Super + F6 → 3D anatomy** to generate a fresh report on the computer
+you are using. Drag to rotate, scroll to zoom, choose **Exploded** to separate
+the parts, or double-click a component to inspect it. Press **Esc** to return.
+
+![Exploded desktop assembly rendered by the offline 3D viewer](docs/hardware.png)
+
+To use the viewer independently, run this command from the checkout on Linux.
+
+```sh
+python3 -I hypr/scripts/hardware.py
+```
+
+The [HTML template](hypr/scripts/hardware.html) opens in demo mode by itself.
+The Python launcher reads local Linux device information and opens a private
+copy in your default browser. Add `--no-open` to print the output path instead.
+
+- The report lists available CPU, memory, board, graphics, fixed storage, PCI
+  network and display details. Detection depends on hardware and driver support.
+- The desktop model illustrates component placement. Laptop layouts, fan counts,
+  dimensions and hidden components can differ. Unknown parts remain labeled.
+- The viewer works offline and omits serial numbers, usernames, network addresses
+  and disk contents. Device models can still identify a machine. Keep
+  `~/.cache/neongrid/hardware.html` private and delete it when finished.
+
+**Upgrading from 2.x** — Install the additional dependencies before signing back in.
+A browser registered with `xdg-open` is needed to launch the viewer.
+
+```sh
+sudo pacman -S --needed gtk3 gtk-layer-shell python-cairo pciutils xdg-utils noto-fonts nano
+```
 
 ## What you get
 
@@ -168,7 +229,7 @@ remembered across logins. Choose *No name* to remove it.
 ## Status bar
 
 ![Bar centre: clock, weather and media controls](docs/bar-center.png)
-![Bar right side: system icons, hidden-icons arrow, tray and power](docs/bar-right.png)
+![Bar preview with resource indicators, volume, notifications and power](docs/bar-right.png)
 
 | Icon | Shows | Click | Right-click |
 |---|---|---|---|

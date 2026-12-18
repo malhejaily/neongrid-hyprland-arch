@@ -27,10 +27,14 @@ printf 'Xft.dpi: %s\nXcursor.size: 24\n' "${XFT_DPI:-$(echo "$SCALE" | awk '{pri
 "$HOME/.config/hypr/scripts/wallpaper.sh" restore
 "$HOME/.config/hypr/scripts/workspace-name.sh" apply      # names given with SUPER + F2
 "$HOME/.config/waybar/scripts/bar.sh" apply --no-reload   # bar layout (hidden icons)
-waybar &
-swaync &
+python3 -I "$HOME/.config/hypr/scripts/grid.py" styles
+"$HOME/.config/hypr/scripts/styled.sh" waybar &
+"$HOME/.config/hypr/scripts/styled.sh" swaync &
 hypridle &
-wl-paste --watch cliphist store &
+python3 -I "$HOME/.config/hypr/scripts/grid.py" clipboard &
+python3 -I "$HOME/.config/hypr/scripts/grid.py" watch &
+[ -f "${XDG_STATE_HOME:-$HOME/.local/state}/neongrid/capsule-off" ] ||
+  python3 -I "$HOME/.config/hypr/scripts/surface.py" listen &
 
 # Tray tools (shown in waybar's tray): Wi-Fi switcher, Bluetooth, USB auto-mount
 command -v nm-applet      >/dev/null && nm-applet --indicator &

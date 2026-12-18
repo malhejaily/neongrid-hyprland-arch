@@ -17,6 +17,16 @@ local C = {
     shadow  = 0xcc00e5ff,
 }
 
+local palette = io.open((os.getenv("XDG_STATE_HOME") or HOME .. "/.local/state") .. "/neongrid/accent")
+if palette then
+    local value = palette:read("*l")
+    palette:close()
+    if value and #value == 6 and value:match("^%x+$") then
+        C.cyan = "rgba(" .. value .. "ee)"
+        C.shadow = tonumber("aa" .. value, 16)
+    end
+end
+
 ------------------
 ---- MONITORS ----
 ------------------
@@ -25,9 +35,9 @@ hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" 
 ---------------------
 ---- MY PROGRAMS ----
 ---------------------
-local terminal = "foot"
-local menu     = "wofi --show drun"
-local files    = "foot -T yazi -e yazi"
+local terminal = SCRIPTS .. "/styled.sh foot"
+local menu     = SCRIPTS .. "/styled.sh wofi --show drun"
+local files    = terminal .. " -T yazi -e yazi"
 
 -------------------
 ---- AUTOSTART ----
@@ -55,6 +65,7 @@ hl.env("XDG_SESSION_DESKTOP", "Hyprland")
 -----------------------
 hl.config({
     general = {
+        snap = { enabled = true, window_gap = 12, monitor_gap = 16, respect_gaps = true },
         gaps_in     = 6,
         gaps_out    = 14,
         border_size = 2,
@@ -68,7 +79,7 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 12,
+        rounding       = 14,
         rounding_power = 2,
         active_opacity   = 1.0,
         inactive_opacity = 0.92,
@@ -77,7 +88,7 @@ hl.config({
 
         shadow = {
             enabled      = true,
-            range        = 18,
+            range        = 22,
             render_power = 3,
             color        = C.shadow,
         },
@@ -86,7 +97,7 @@ hl.config({
             enabled   = true,
             size      = 8,
             passes    = 3,
-            noise     = 0.02,
+            noise     = 0.012,
             contrast  = 1.1,
             vibrancy  = 0.25,
             popups    = true,
@@ -109,15 +120,15 @@ hl.animation({ leaf = "global",        enabled = true, speed = 10,   bezier = "d
 hl.animation({ leaf = "border",        enabled = true, speed = 5.39, bezier = "easeOutQuint" })
 hl.animation({ leaf = "borderangle",   enabled = true, speed = 60,   bezier = "linear",       style = "loop" })
 hl.animation({ leaf = "windows",       enabled = true, speed = 4.79, spring = "easy" })
-hl.animation({ leaf = "windowsIn",     enabled = true, speed = 4.1,  spring = "easy",         style = "popin 80%" })
-hl.animation({ leaf = "windowsOut",    enabled = true, speed = 1.49, bezier = "linear",       style = "popin 80%" })
+hl.animation({ leaf = "windowsIn",     enabled = true, speed = 4.1,  spring = "easy",         style = "popin 91%" })
+hl.animation({ leaf = "windowsOut",    enabled = true, speed = 1.49, bezier = "linear",       style = "popin 91%" })
 hl.animation({ leaf = "fadeIn",        enabled = true, speed = 1.73, bezier = "almostLinear" })
 hl.animation({ leaf = "fadeOut",       enabled = true, speed = 1.46, bezier = "almostLinear" })
 hl.animation({ leaf = "fade",          enabled = true, speed = 3.03, bezier = "quick" })
 hl.animation({ leaf = "layers",        enabled = true, speed = 3.81, bezier = "easeOutQuint" })
 hl.animation({ leaf = "layersIn",      enabled = true, speed = 4,    bezier = "easeOutQuint", style = "slide" })
 hl.animation({ leaf = "layersOut",     enabled = true, speed = 1.5,  bezier = "linear",       style = "fade" })
-hl.animation({ leaf = "workspaces",    enabled = true, speed = 2.5,  bezier = "overshot",     style = "slide" })
+hl.animation({ leaf = "workspaces",    enabled = true, speed = 2.3,  bezier = "easeOutQuint",     style = "slide" })
 hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 3, bezier = "overshot",     style = "slidevert" })
 
 hl.config({
@@ -195,7 +206,7 @@ hl.window_rule({
 })
 
 -- Small floating utility windows
-for _, cls in ipairs({ "pavucontrol", "org.pulseaudio.pavucontrol", "nwg-look", "imv", "swappy", "hyprland-run", "neongrid-updates", "neongrid-arrange", "neongrid-tour" }) do
+for _, cls in ipairs({ "pavucontrol", "org.pulseaudio.pavucontrol", "nwg-look", "imv", "swappy", "hyprland-run", "neongrid-updates", "neongrid-arrange", "neongrid-tour", "neongrid-panel", "neongrid-settings" }) do
     hl.window_rule({
         name  = "float-" .. cls,
         match = { class = "^" .. cls .. "$" },
@@ -212,16 +223,16 @@ local M = "SUPER"
 hl.bind(M .. " + Return",      hl.dsp.exec_cmd(terminal))
 hl.bind(M .. " + Space",       hl.dsp.exec_cmd(menu))
 hl.bind(M .. " + E",           hl.dsp.exec_cmd(files))
-hl.bind(M .. " + B",           hl.dsp.exec_cmd("foot -T btop -e btop"))
-hl.bind(M .. " + M",           hl.dsp.exec_cmd("foot -T cmus -e cmus"))
-hl.bind(M .. " + A",           hl.dsp.exec_cmd("foot -T mixer -e " .. HOME .. "/.config/neongrid/os/bin/mixer"))
-hl.bind(M .. " + C",           hl.dsp.exec_cmd("foot -T calcurse -e calcurse"))
-hl.bind(M .. " + R",           hl.dsp.exec_cmd("foot -T newsboat -e newsboat"))
+hl.bind(M .. " + B",           hl.dsp.exec_cmd(terminal .. " -T btop -e btop"))
+hl.bind(M .. " + M",           hl.dsp.exec_cmd(terminal .. " -T cmus -e cmus"))
+hl.bind(M .. " + A",           hl.dsp.exec_cmd(terminal .. " -T mixer -e " .. HOME .. "/.config/neongrid/os/bin/mixer"))
+hl.bind(M .. " + C",           hl.dsp.exec_cmd(terminal .. " -T calcurse -e calcurse"))
+hl.bind(M .. " + R",           hl.dsp.exec_cmd(terminal .. " -T newsboat -e newsboat"))
 hl.bind(M .. " + N",           hl.dsp.exec_cmd("swaync-client -t -sw"))
 hl.bind(M .. " + V",           hl.dsp.exec_cmd(SCRIPTS .. "/clipboard.sh"))
 hl.bind(M .. " + slash",       hl.dsp.exec_cmd(SCRIPTS .. "/keybinds.sh"))
 hl.bind(M .. " + F1",          hl.dsp.exec_cmd("python3 -I " .. SCRIPTS .. "/tour.py"))   -- welcome tour
-hl.bind(M .. " + I",           hl.dsp.exec_cmd("sh -c '[ -x ~/.config/neongrid/os/bin/wifi-menu ] && exec ~/.config/neongrid/os/bin/wifi-menu'"))
+hl.bind(M .. " + I",           hl.dsp.exec_cmd("python3 -I ~/.config/hypr/scripts/grid.py wifi"))
 hl.bind(M .. " + W",           hl.dsp.exec_cmd(SCRIPTS .. "/wallpaper.sh"))
 hl.bind(M .. " + SHIFT + W",   hl.dsp.exec_cmd(SCRIPTS .. "/wallpaper.sh random"))
 
@@ -229,7 +240,7 @@ hl.bind(M .. " + SHIFT + W",   hl.dsp.exec_cmd(SCRIPTS .. "/wallpaper.sh random"
 hl.bind(M .. " + L",           hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))
 hl.bind(M .. " + Escape",      hl.dsp.exec_cmd("wlogout -b 4 -p layer-shell"))
 hl.bind(M .. " + SHIFT + R",   hl.dsp.exec_cmd("hyprctl reload; " .. HOME .. "/.config/waybar/scripts/bar.sh apply"))
-hl.bind(M .. " + SHIFT + E",   hl.dsp.exit())
+hl.bind(M .. " + SHIFT + E",   hl.dsp.exec_cmd("python3 -I ~/.config/hypr/scripts/grid.py logout"))
 
 -- Window management
 hl.bind(M .. " + Q",           hl.dsp.window.close())
@@ -281,10 +292,54 @@ hl.bind("SHIFT + Print",       hl.dsp.exec_cmd(SCRIPTS .. "/screenshot.sh full")
 hl.bind("CTRL + Print",        hl.dsp.exec_cmd(SCRIPTS .. "/record.sh toggle"))   -- record menu / stop recording
 
 -- Media / volume (pamixer works on PulseAudio and PipeWire-Pulse)
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("pamixer -i 5"),            { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("pamixer -d 5"),            { locked = true, repeating = true })
-hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("pamixer -t"),              { locked = true })
-hl.bind("XF86AudioNext",        hl.dsp.exec_cmd("playerctl next || cmus-remote -n"),   { locked = true })
-hl.bind("XF86AudioPrev",        hl.dsp.exec_cmd("playerctl previous || cmus-remote -r"), { locked = true })
-hl.bind("XF86AudioPlay",        hl.dsp.exec_cmd("playerctl play-pause || cmus-remote -u"), { locked = true })
-hl.bind("XF86AudioPause",       hl.dsp.exec_cmd("playerctl play-pause || cmus-remote -u"), { locked = true })
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("python3 -I " .. SCRIPTS .. "/surface.py raise"),            { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("python3 -I " .. SCRIPTS .. "/surface.py lower"),            { locked = true, repeating = true })
+hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("python3 -I " .. SCRIPTS .. "/surface.py mute"),              { locked = true })
+hl.bind("XF86AudioNext",        hl.dsp.exec_cmd("python3 -I " .. SCRIPTS .. "/surface.py next"),   { locked = true })
+hl.bind("XF86AudioPrev",        hl.dsp.exec_cmd("python3 -I " .. SCRIPTS .. "/surface.py previous"), { locked = true })
+hl.bind("XF86AudioPlay",        hl.dsp.exec_cmd("python3 -I " .. SCRIPTS .. "/surface.py play"), { locked = true })
+hl.bind("XF86AudioPause",       hl.dsp.exec_cmd("python3 -I " .. SCRIPTS .. "/surface.py pause"), { locked = true })
+
+-- NEON//GRID control center and session tools
+hl.bind(M .. " + X", hl.dsp.exec_cmd("python3 -I ~/.config/hypr/scripts/settings.py center"))
+hl.bind(M .. " + D", hl.dsp.exec_cmd("python3 -I ~/.config/hypr/scripts/grid.py overview"))
+hl.bind(M .. " + G", hl.dsp.exec_cmd("python3 -I ~/.config/hypr/scripts/grid.py game"))
+hl.bind(M .. " + Z", hl.dsp.exec_cmd("python3 -I ~/.config/hypr/scripts/grid.py zoom"))
+hl.bind(M .. " + F3", hl.dsp.exec_cmd("python3 -I ~/.config/hypr/scripts/grid.py focus"))
+hl.bind(M .. " + F4", hl.dsp.exec_cmd("python3 -I ~/.config/hypr/scripts/grid.py present"))
+hl.bind(M .. " + F5", hl.dsp.exec_cmd("python3 -I ~/.config/hypr/scripts/grid.py palette"))
+hl.bind(M .. " + F6", hl.dsp.exec_cmd("python3 -I ~/.config/hypr/scripts/grid.py hardware"))
+hl.bind(M .. " + F7", hl.dsp.exec_cmd("python3 -I ~/.config/hypr/scripts/grid.py audio"))
+hl.bind(M .. " + F8", hl.dsp.exec_cmd("python3 -I ~/.config/hypr/scripts/grid.py notes"))
+hl.bind(M .. " + SHIFT + V", hl.dsp.exec_cmd("python3 -I ~/.config/hypr/scripts/grid.py private"))
+hl.bind(M .. " + CTRL + V", hl.dsp.exec_cmd("python3 -I ~/.config/hypr/scripts/grid.py wipe"))
+hl.bind(M .. " + SHIFT + P", hl.dsp.window.pin())
+hl.bind(M .. " + CTRL + Space", hl.dsp.exec_cmd("hyprctl switchxkblayout all next"))
+hl.on("config.reloaded", function()
+    hl.exec_cmd("python3 -I " .. SCRIPTS .. "/grid.py reload")
+end)
+hl.bind(M .. " + F9", hl.dsp.exec_cmd("python3 -I " .. SCRIPTS .. "/grid.py night"))
+hl.bind(M .. " + F10", hl.dsp.exec_cmd("python3 -I " .. SCRIPTS .. "/grid.py ambient"))
+hl.bind(M .. " + F11", hl.dsp.exec_cmd("python3 -I " .. SCRIPTS .. "/grid.py sessions"))
+hl.bind(M .. " + F12", hl.dsp.exec_cmd("python3 -I " .. SCRIPTS .. "/settings.py"))
+hl.bind(M .. " + SHIFT + G", hl.dsp.exec_cmd("python3 -I " .. SCRIPTS .. "/settings.py performance"))
+hl.bind(M .. " + SHIFT + Space", hl.dsp.exec_cmd("python3 -I " .. SCRIPTS .. "/settings.py find"))
+hl.bind(M .. " + CTRL + S", hl.dsp.exec_cmd("python3 -I " .. SCRIPTS .. "/settings.py security"))
+hl.bind(M .. " + SHIFT + F5", hl.dsp.exec_cmd("python3 -I " .. SCRIPTS .. "/settings.py style"))
+hl.bind(M .. " + CTRL + G", hl.dsp.exec_cmd("python3 -I " .. SCRIPTS .. "/settings.py games"))
+hl.bind(M .. " + ALT + V", hl.dsp.exec_cmd("python3 -I " .. SCRIPTS .. "/settings.py clipboard"))
+hl.bind(M .. " + CTRL + W", hl.dsp.exec_cmd("python3 -I " .. SCRIPTS .. "/settings.py gallery"))
+
+-- NEON//GRID floating window zones and session status
+hl.bind(M .. " + Y", hl.dsp.exec_cmd("python3 -I " .. SCRIPTS .. "/surface.py snap"))
+hl.bind(M .. " + grave", hl.dsp.exec_cmd("python3 -I " .. SCRIPTS .. "/surface.py switch"))
+hl.bind(M .. " + CTRL + R", hl.dsp.exec_cmd("python3 -I " .. SCRIPTS .. "/settings.py recorder"))
+hl.bind(M .. " + SHIFT + I", hl.dsp.exec_cmd("python3 -I " .. SCRIPTS .. "/surface.py toggle"))
+hl.bind(M .. " + CTRL + M", hl.dsp.exec_cmd("python3 -I " .. SCRIPTS .. "/surface.py mic"))
+hl.bind(M .. " + CTRL + left", hl.dsp.exec_cmd("python3 -I " .. SCRIPTS .. "/surface.py snap left"))
+hl.bind(M .. " + CTRL + right", hl.dsp.exec_cmd("python3 -I " .. SCRIPTS .. "/surface.py snap right"))
+hl.bind(M .. " + CTRL + up", hl.dsp.exec_cmd("python3 -I " .. SCRIPTS .. "/surface.py snap up"))
+hl.bind(M .. " + CTRL + down", hl.dsp.exec_cmd("python3 -I " .. SCRIPTS .. "/surface.py snap down"))
+hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("python3 -I " .. SCRIPTS .. "/surface.py mic"))
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("python3 -I " .. SCRIPTS .. "/surface.py lighter"))
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("python3 -I " .. SCRIPTS .. "/surface.py darker"))

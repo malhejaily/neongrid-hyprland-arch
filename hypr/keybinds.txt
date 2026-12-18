@@ -9,6 +9,7 @@ SUPER + C             calendar (calcurse)
 SUPER + R             RSS reader (newsboat)
 SUPER + N             notification center
 SUPER + V             clipboard history
+SUPER + I             Wi-Fi networks
 SUPER + /             this cheat-sheet
 SUPER + F1            welcome tour
 SUPER + W             wallpaper picker
@@ -35,7 +36,46 @@ ALT + Tab             cycle windows (leaves fullscreen)
 SUPER + L             lock screen
 SUPER + Escape        power menu
 SUPER + SHIFT + R     reload config
-SUPER + SHIFT + E     exit Hyprland
+SUPER + SHIFT + E     confirm logout
 Print                 screenshot area (annotate)
 SHIFT + Print         screenshot full screen
 CTRL + Print          screen recording: menu / stop
+
+━━━━━━━━━━━━  CONTROL CENTER  ━━━━━━━━━━━━
+SUPER + X               control center
+SUPER + D               workspace overview
+SUPER + G               manual gaming profile
+SUPER + Z               toggle magnifier
+SUPER + F3              focus mode
+SUPER + F4              presentation mode
+SUPER + F5              choose desktop accent
+SUPER + F6              hardware dashboard
+SUPER + F7              choose audio output
+SUPER + F8              quick notes
+SUPER + SHIFT + V       pause / resume clipboard history
+SUPER + CTRL + V        clear history with confirmation
+SUPER + SHIFT + P       pin a floating window
+SUPER + CTRL + Space    cycle configured keyboard layouts
+SUPER + F9              toggle warm screen
+SUPER + F10             toggle ambient wallpaper light
+SUPER + F11             save or reopen workspace apps
+SUPER + F12             NEON//GRID settings, health and recovery
+SUPER + SHIFT + G       performance graphs and game launchers
+SUPER + SHIFT + Space   apps, file search and calculator
+SUPER + CTRL + S        security dashboard
+SUPER + SHIFT + F5      appearance studio
+SUPER + CTRL + G        game library
+SUPER + ALT + V         clipboard favorites and retention
+SUPER + CTRL + W        wallpaper gallery
+SUPER + Y               snap guide
+SUPER + grave           window picker (backtick)
+SUPER + CTRL + R        recording dashboard
+SUPER + SHIFT + I       toggle island alerts
+SUPER + CTRL + M        toggle microphone mute
+SUPER + CTRL + left     snap left
+SUPER + CTRL + right    snap right
+SUPER + CTRL + up       snap up
+SUPER + CTRL + down     snap down
+Brightness keys         software dimming (45–100%)
+CTRL + SHIFT + J        Arabic reader • visible Foot text
+CTRL + SHIFT + K        Arabic reader • selected Foot text
