@@ -64,7 +64,7 @@ SUPER + SHIFT + G       performance graphs and game launchers
 SUPER + SHIFT + Space   apps, file search and calculator
 SUPER + CTRL + S        security dashboard
 SUPER + SHIFT + F5      appearance studio
-SUPER + CTRL + G        game library
+SUPER + CTRL + G        game library and automatic gaming apps
 SUPER + ALT + V         clipboard favorites and retention
 SUPER + CTRL + W        wallpaper gallery
 SUPER + Y               snap guide

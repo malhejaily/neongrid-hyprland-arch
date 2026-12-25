@@ -14,6 +14,20 @@ archived); the entries below list only what applies to Arch Linux.
 
 ---
 
+## [3.1.0] — 2026-12-25
+### Added
+- **Automatic gaming apps**: `SUPER + CTRL + G` → *Automatic gaming apps* lets you pick apps that
+  turn the gaming profile on. It stays on until their last window closes, even on another
+  workspace. Fullscreen Steam game and Gamescope detection can be switched off there.
+- **Disk usage from the file manager**: in yazi, `g` then `u` opens `ncdu` in the current folder,
+  largest items first. Deleting inside `ncdu` is permanent and skips the trash.
+- **Trash shortcut**: in yazi, `g` then `t` opens the trash folder. `trash-restore` in a terminal
+  puts files back where they were.
+- New packages: `ncdu` and `trash-cli`.
+### Fixed
+- Chrome's tab titles and address bar (and other GTK apps' interface text) used the monospace
+  terminal font; the interface font now follows the system sans-serif font, like web pages.
+
 ## [3.0.0] — 2026-12-18
 
 - Install the additional packages in the README before upgrading from 2.x.

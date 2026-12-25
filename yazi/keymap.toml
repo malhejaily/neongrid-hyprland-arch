@@ -3,3 +3,15 @@
 on   = "<C-p>"
 run  = 'shell -- set -- %s; [ $# -gt 0 ] || set -- %h; if lp "$@"; then notify-send "Printing" "$# file(s) sent to printer"; else notify-send -u critical "Print failed" "lp could not print the selection"; fi'
 desc = "Print selected files"
+
+# Jump to the trash folder
+[[mgr.prepend_keymap]]
+on   = [ "g", "t" ]
+run  = "cd ~/.local/share/Trash/files"
+desc = "Go to trash"
+
+# Browse disk usage of the current folder, biggest first
+[[mgr.prepend_keymap]]
+on   = [ "g", "u" ]
+run  = "shell --block -- ncdu ."
+desc = "Disk usage (ncdu)"

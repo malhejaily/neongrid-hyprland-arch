@@ -194,16 +194,38 @@ class SessionEvents:
                 *lines,self.pending=(self.pending+batch).split(b'\n')
                 if len(self.pending)>65536:self.pending=b''
                 if auto and any(line.partition(b'>>')[0] in
-                        (b'activewindowv2',b'fullscreen',b'workspacev2',b'focusedmon',b'configreloaded')
+                        (b'openwindow',b'closewindow',b'activewindowv2',b'fullscreen',b'workspacev2',b'focusedmon',b'configreloaded')
                         for line in lines):
                     time.sleep(.08)
                     return
         except OSError:self.close()
 
+def gaming_rules():
+    try: rules=json.loads(read(state/'gaming-apps.json'))
+    except (ValueError,UnicodeError): rules={}
+    if not isinstance(rules,dict): rules={}
+    classes=rules.get('classes',[])
+    if not isinstance(classes,list): classes=[]
+    return {c for c in classes if isinstance(c,str) and c.strip()}, rules.get('fullscreen',True) is not False
+
 def auto_profile(window):
+    if (state/'manual-only').exists():
+        setflag('auto-game',False)
+        return
+    classes,fullscreen=gaming_rules()
+    if classes:
+        clients=obj('hyprctl','-j','clients')
+        if not isinstance(clients,list):return
+        for client in clients:
+            if isinstance(client,dict) and any(client.get(k) in classes for k in ('class','initialClass')):
+                setflag('auto-game',True)
+                return
+    if not fullscreen:
+        setflag('auto-game',False)
+        return
     if not isinstance(window,dict):return
     game=bool(re.fullmatch('steam_app_[0-9]+|gamescope',window.get('class') or '')) and bool(window.get('fullscreen'))
-    setflag('auto-game',game and not (state/'manual-only').exists())
+    setflag('auto-game',game)
 
 def watch():
     lock=(run/'watch.lock').open('w')
@@ -318,11 +340,12 @@ def action(a):
         if privacy() and not watcher_ready():
             message('Sign out and back in before relying on clipboard privacy')
         elif a=='private': message('Clipboard history paused' if privacy() else 'Clipboard history resumed')
-    elif a=='auto':
+    elif a in ('auto','gaming-refresh'):
         f=state/'manual-only'
-        if f.exists(): f.unlink()
-        else: f.touch()
-        auto_profile(obj('hyprctl','-j','activewindow') or {})
+        if a=='auto':
+            if f.exists(): f.unlink()
+            else: f.touch()
+        auto_profile(obj('hyprctl','-j','activewindow'))
         sync()
         if not profile_ready(): spawn(*command,'watch')
     elif a=='palette':

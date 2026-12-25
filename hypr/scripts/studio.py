@@ -407,6 +407,75 @@ def attach(ui):
         ('Faugus library',lambda:spawn('flatpak','run','io.github.Faugus.faugus-launcher')),
         ('Live graphs',lambda:stack.set_visible_child_name('performance')))
     row(library,('Toggle gaming profile',lambda:action('game')),('Toggle automatic detection',lambda:action('auto')))
+    def choose_gaming_apps():
+        selected,fullscreen=g['gaming_rules']()
+        dialog=Gtk.Dialog(title=tr('Automatic gaming apps'),transient_for=window,modal=True)
+        dialog.set_default_size(610,530)
+        dialog.add_button(tr('Cancel'),Gtk.ResponseType.CANCEL)
+        dialog.add_button(tr('Save'),Gtk.ResponseType.OK)
+        content=dialog.get_content_area()
+        content.set_border_width(14)
+        content.set_spacing(8)
+        enabled=Gtk.CheckButton(label=tr('Auto gaming'))
+        enabled.set_active(not (state/'manual-only').exists())
+        content.add(enabled)
+        fallback=Gtk.CheckButton(label=tr('Also activate for any focused fullscreen Steam game or Gamescope'))
+        fallback.set_active(fullscreen)
+        content.add(fallback)
+        label(content,'Selected apps keep gaming on until their last window closes. Open an app first if it is missing.')
+        search_apps=Gtk.SearchEntry()
+        search_apps.set_placeholder_text(tr('Filter apps or enter an exact window class'))
+        entry_row=box(False)
+        entry_row.pack_start(search_apps,True,True,0)
+        content.add(entry_row)
+        choices=scroll(content)
+        names={key:key for key in selected}
+        for app in Gio.AppInfo.get_all():
+            if app.should_show() and hasattr(app,'get_startup_wm_class'):
+                key=app.get_startup_wm_class()
+                if key:names[key]=app.get_display_name()
+        for title,appid in games():names['steam_app_'+appid]=title
+        live=set()
+        for client in g['obj']('hyprctl','-j','clients') or []:
+            for field in ('class','initialClass'):
+                key=client.get(field)
+                if key:
+                    live.add(key)
+                    names.setdefault(key,key)
+        def changed(check,key):
+            if check.get_active():selected.add(key)
+            else:selected.discard(key)
+        def render(*_):
+            clear(choices)
+            query=search_apps.get_text().strip().casefold()
+            for key in sorted(names,key=lambda k:(k not in selected,k not in live,names[k].casefold())):
+                title=names[key] if names[key]==key else names[key]+'  ·  '+key
+                if query not in title.casefold():continue
+                check=Gtk.CheckButton(label=('●  ' if key in live else '')+title)
+                check.set_active(key in selected)
+                check.connect('toggled',changed,key)
+                choices.add(check)
+            choices.show_all()
+        def add_class(*_):
+            key=search_apps.get_text().strip()
+            if key:
+                names.setdefault(key,key)
+                selected.add(key)
+                search_apps.set_text('')
+                render()
+        entry_row.add(button('Add class',add_class))
+        search_apps.connect('activate',add_class)
+        search_apps.connect('search-changed',render)
+        render()
+        dialog.show_all()
+        try:
+            if dialog.run()==Gtk.ResponseType.OK:
+                write(state/'gaming-apps.json',json.dumps(dict(classes=sorted(selected),fullscreen=fallback.get_active())))
+                if enabled.get_active():(state/'manual-only').unlink(missing_ok=True)
+                else:(state/'manual-only').touch()
+                action('gaming-refresh')
+        finally:dialog.destroy()
+    library.add(button('Automatic gaming apps',choose_gaming_apps))
     mango=bool(list(Path('/var/lib/flatpak/runtime').glob('org.freedesktop.Platform.VulkanLayer.MangoHud*')) or list((home/'.local/share/flatpak/runtime').glob('org.freedesktop.Platform.VulkanLayer.MangoHud*')))
     daemon=bool(shutil.which('gamemoded'))
     hud=Gtk.CheckButton(label=tr('Request MangoHud on a fresh Steam launch' if mango else 'MangoHud Flatpak extension unavailable'))

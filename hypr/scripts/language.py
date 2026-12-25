@@ -43,4 +43,10 @@ ar={
 'Automatically delete nonfavorite history entries after 24 hours?':'هل تريد حذف العناصر غير المفضلة تلقائياً بعد ٢٤ ساعة؟',
 'Recording starts after this window closes. CTRL + Print stops it.':'يبدأ التسجيل بعد إغلاق النافذة. استخدم CTRL + Print لإيقافه.',
 'Source unavailable':'المصدر غير متاح','Saved':'تم الحفظ','Capture':'التقاط','Recording in progress':'التسجيل جارٍ',
+
+'Automatic gaming apps':'تطبيقات وضع الألعاب التلقائي',
+'Also activate for any focused fullscreen Steam game or Gamescope':'التفعيل أيضاً عند التركيز على أي لعبة Steam أو Gamescope بملء الشاشة',
+'Selected apps keep gaming on until their last window closes. Open an app first if it is missing.':'يبقى وضع الألعاب مفعلاً حتى إغلاق آخر نافذة للتطبيقات المحددة. افتح التطبيق أولاً إذا لم يظهر.',
+'Filter apps or enter an exact window class':'ابحث عن تطبيق أو أدخل فئة النافذة بدقة',
+'Add class':'إضافة فئة','Save':'حفظ','Cancel':'إلغاء',
 }

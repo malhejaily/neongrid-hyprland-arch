@@ -14,7 +14,7 @@ gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 gsettings set org.gnome.desktop.interface gtk-theme    'Adwaita-dark'
 gsettings set org.gnome.desktop.interface icon-theme   'Papirus-Dark'
 gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Modern-Ice'
-gsettings set org.gnome.desktop.interface font-name    'JetBrainsMono Nerd Font 11'
+gsettings set org.gnome.desktop.interface font-name    'Sans 11'   # = fontconfig's sans-serif (Chrome tabs / address bar, GTK apps)
 hyprctl setcursor Bibata-Modern-Ice 24 >/dev/null 2>&1
 
 # X11 apps render unscaled (xwayland.force_zero_scaling) — size their text via

@@ -1,7 +1,7 @@
 hyprland hyprpaper hyprlock hypridle hyprpolkitagent xdg-desktop-portal-hyprland
 waybar wofi swaync ly
 foot zsh zsh-autosuggestions zsh-syntax-highlighting starship zoxide fzf eza bat ripgrep fd
-yazi chafa ffmpegthumbnailer poppler 7zip neovim lazygit git
+yazi ncdu trash-cli chafa ffmpegthumbnailer poppler 7zip neovim lazygit git
 btop fastfetch cava cmus newsboat calcurse tealdeer glow pamixer playerctl
 duf dust procs gping cmatrix mpv imv zathura w3m
 grim slurp swappy wf-recorder wl-clipboard cliphist libnotify jq curl imagemagick sound-theme-freedesktop
